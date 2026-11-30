@@ -1,7 +1,7 @@
 #usda 1.0
 (
     customLayerData = {
-        string creator = "URDF USD Converter v0.3.2"
+        string creator = "FaSim TRON2B component assembly"
     }
     defaultPrim = "tron2b_dach"
     endTimeCode = 1000000
@@ -12,44 +12,19 @@
 )
 
 def Xform "tron2b_dach" (
-    prepend references = @./payloads/base.usda@
-    variants = {
-        string Physics = "physx"
-        string Sensor = "sensors"
-    }
-    prepend variantSets = "Sensor"
-    append variantSets = "Physics"
+    prepend references = @../components/TRON2B_Upper/TRON2B_Upper.usda@
+    prepend variantSets = "Base"
+    variants = { string Base = "dach" }
 )
 {
-    variantSet "Physics" = {
-        "mujoco" (
-            prepend payload = @./payloads/Physics/mujoco.usda@
-        ) {
-
-        }
+    variantSet "Base" = {
         "none" {
-
         }
-        "physics" (
-            prepend payload = @./payloads/Physics/physics.usda@
+        "dach" (
+            prepend payload = @../components/TRON2_Fixed_Base/payloads/Mount/dach.usda@
         ) {
-
-        }
-        "physx" (
-            prepend payload = @./payloads/Physics/physx.usda@
-        ) {
-
-        }
-    }
-    variantSet "Sensor" = {
-        "none" {
-
-        }
-        "sensors" (
-            prepend payload = @./payloads/Sensor/sensors.usda@
-        ) {
-
+            prepend rel isaac:physics:robotJoints = </tron2b_dach/Base_Dach>
+            prepend rel isaac:physics:robotLinks = </tron2b_dach/Base_Dach>
         }
     }
 }
-

@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "mobile_base_dam"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "mobile_base_dam" (
+    prepend references = @./payloads/base.usda@
+    prepend variantSets = "Sensor"
+    variants = { string Sensor = "sensors" }
+)
+{
+    variantSet "Sensor" = {
+        "none" {}
+        "sensors" {
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = true ) {}
+                    }
+                }
+            }
+        }
+    }
+}

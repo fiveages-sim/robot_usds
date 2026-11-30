@@ -36,14 +36,12 @@
     kilogramsPerUnit = 1
     metersPerUnit = 1
     startTimeCode = 0
-    subLayers = [
-        @../TRON2B_DACH.usda@,
-        @../payloads/ROS/ros2.usda@
-    ]
     upAxis = "Z"
 )
 
-over "tron2b_dach"
+def Xform "tron2b_dach" (
+    prepend references = @../TRON2B_DACH.usda@
+)
 {
     def PhysicsScene "PhysicsScene" (
         prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
@@ -66,9 +64,9 @@ over "tron2b_dach"
             interpolation = "faceVarying"
         )
         uniform token subdivisionScheme = "none"
+        double3 xformOp:translate = (0, 0, -1.22535)
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (6, 6, 0.05)
-        double3 xformOp:translate = (0, 0, -1.25035)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
     }
 }

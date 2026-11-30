@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_dam_lift"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "tron2_dam_lift"
+{
+    over "Physics"
+    {
+        over "lift_Joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear", "PhysxJointAPI"]
+        )
+        {
+            float drive:linear:physics:damping = 1500
+            float drive:linear:physics:maxForce = 1000
+            float drive:linear:physics:stiffness = 20000
+            float drive:linear:physics:targetPosition = 0.611
+            float state:linear:physics:position = 0.611
+            float state:linear:physics:velocity = 0
+            float physxJoint:maxJointVelocity = 0.08
+            uniform token drive:linear:physics:type = "force"
+        }
+    }
+}
+
