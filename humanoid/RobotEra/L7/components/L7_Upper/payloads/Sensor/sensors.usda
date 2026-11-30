@@ -11,7 +11,28 @@ def Xform "robotera_l7"
     {
         over "visuals"
         {
+            over "lidar_link" (active = false) {}
             over "stereo_link" (active = false) {}
+        }
+
+        over "lidar_link"
+        {
+            # lidar_joint remains (-0.014255, 0, 0.10675) in neck_pitch_link.
+            # Canonical sensor_models/meshes/livox/mid360.glb is Z-up.
+            # The L7-local USD preserves its geometry and coordinate frame.
+            # Rx(180) points the dome down; its local center is Z=13.15 mm.
+            # +5 um X aligns the original head surface center (-0.01425, 0, 0.10675).
+            # Keep this wrapper separate so the payload root orientation survives.
+            def Xform "mid360_mount"
+            {
+                double3 xformOp:translate = (0.000005, 0, 0.01315)
+                quatd xformOp:orient = (0, 1, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def Xform "MID360" (
+                    prepend payload = @./mid360_from_glb.usdc@
+                ) {}
+            }
         }
 
         over "stereo_link"
