@@ -1,0 +1,41 @@
+#usda 1.0
+(
+    defaultPrim = "mobile_base_dam"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+over "mobile_base_dam"
+{
+    over "Lift"
+    {
+        over "Geometry"
+        {
+            over "lift_stand_Link" (
+                delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+            ) {}
+        }
+    }
+    def Scope "Physics"
+    {
+        def PhysicsFixedJoint "AssemblerChassisToLift" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            rel physics:body0 = </mobile_base_dam/Ranger_Air/Geometry/chassis_Link>
+            rel physics:body1 = </mobile_base_dam/Lift/Geometry/lift_stand_Link>
+            point3f physics:localPos0 = (-0.005, 0, 0.2575)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+    }
+    prepend rel isaac:physics:robotJoints = [
+        </mobile_base_dam/Ranger_Air>,
+        </mobile_base_dam/Lift>,
+        </mobile_base_dam/Physics/AssemblerChassisToLift>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </mobile_base_dam/Ranger_Air>,
+        </mobile_base_dam/Lift>,
+    ]
+}

@@ -18,15 +18,16 @@ def Xform "tron2b_dam" (
 )
 {
     def Xform "Upper" (
-        prepend payload = @../components/TRON2B_Upper/TRON2B_Upper.usda@
-        variants = {
-            string ROS = "none"
-            string Robot = "none"
-        }
+        prepend payload = @../assemblies/assembly/TRON2B_Assembly.usda@
     ) {}
     variantSet "Base" = {
         "none" {}
-        "dam" ( prepend references = @../components/TRON2_Mobile_Base/TRON2_Mobile_Base.usda@ ) {
+        "dam" (
+            prepend references = [
+                @../components/TRON2_Mobile_Base/TRON2_Mobile_Base.usda@,
+                @../components/TRON2_Mobile_Base/payloads/Mount/torso.usda@,
+            ]
+        ) {
             over "Upper"
             {
                 # Nominal assembly pose at lift_Joint = 0.611 m.
@@ -58,14 +59,9 @@ def Xform "tron2b_dam" (
             }
             over "Physics"
             {
-                def PhysicsFixedJoint "AssemblerLiftToUpper" (
-                    prepend apiSchemas = ["IsaacJointAPI"]
-                )
+                over "AssemblerLiftToUpper"
                 {
-                    rel physics:body0 = </tron2b_dam/Lift/Geometry/lift_platform_Link>
                     rel physics:body1 = </tron2b_dam/Upper/Torso/Geometry/base_link>
-                    point3f physics:localPos0 = (0.0404244, 0, 0.01785)
-                    point3f physics:localPos1 = (0, 0, 0)
                 }
             }
             prepend rel isaac:physics:robotJoints = [
@@ -163,125 +159,18 @@ def Xform "tron2b_dam" (
                 over "AssemblerLiftToUpper" ( active = false ) {}
             }
         }
-        "physics" {
+        "physics" ( prepend inherits = </DAM_GripperMount> ) {
             over "Upper" (
                 variants = {
                     string Physics = "physics"
                 }
-            )
-            {
-                over "Arm_Left"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Left/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                over "Arm_Right"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Right/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            ) {}
 
             over "Lift" (
                 variants = {
                     string Physics = "physics"
                 }
-            )
-            {
-            }
+            ) {}
 
             over "Ranger_Air" (
                 variants = {
@@ -302,125 +191,18 @@ def Xform "tron2b_dam" (
                 }
             }
         }
-        "physx" {
+        "physx" ( prepend inherits = </DAM_GripperMount> ) {
             over "Upper" (
                 variants = {
                     string Physics = "physx"
                 }
-            )
-            {
-                over "Arm_Left"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Left/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                over "Arm_Right"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Right/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            ) {}
 
             over "Lift" (
                 variants = {
                     string Physics = "physx"
                 }
-            )
-            {
-            }
+            ) {}
 
             over "Ranger_Air" (
                 variants = {
@@ -441,125 +223,18 @@ def Xform "tron2b_dam" (
                 }
             }
         }
-        "mujoco" {
+        "mujoco" ( prepend inherits = </DAM_GripperMount> ) {
             over "Upper" (
                 variants = {
                     string Physics = "mujoco"
                 }
-            )
-            {
-                over "Arm_Left"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Left/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                over "Arm_Right"
-                {
-                    over "Geometry"
-                    {
-                        over "arm_base"
-                        {
-                            over "proximal_pitch_Link"
-                            {
-                                over "proximal_roll_Link"
-                                {
-                                    over "proximal_yaw_Link"
-                                    {
-                                        over "elbow_Link"
-                                        {
-                                            over "wrist_yaw_Link"
-                                            {
-                                                over "wrist_pitch_Link"
-                                                {
-                                                    over "wrist_roll_Link"
-                                                    {
-                                                        over "tcp"
-                                                        {
-                                                            over "Gripper"
-                                                            {
-                                                                over "Geometry"
-                                                                {
-                                                                    over "wrist_roll_Link"
-                                                                    {
-                                                                        over "grasper_base_Link"
-                                                                        {
-                                                                            over "AssemblerFixedJoint"
-                                                                            {
-                                                                                rel physics:body0 = </tron2b_dam/Upper/Arm_Right/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
-                                                                                point3f physics:localPos0 = (-0.0317, 0, -0.0812)
-                                                                                quatf physics:localRot0 = (1, 0, 0, 0)
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            ) {}
 
             over "Lift" (
                 variants = {
                     string Physics = "mujoco"
                 }
-            )
-            {
-            }
+            ) {}
 
             over "Ranger_Air" (
                 variants = {
@@ -582,6 +257,13 @@ def Xform "tron2b_dam" (
     variantSet "Sensor" = {
         "none" {
             over "Upper" ( variants = { string Sensor = "none" } ) {}
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = false ) {}
+                    }
+                }
+            }
         }
         "sensors" {
             over "Upper" ( variants = { string Sensor = "sensors" } ) {}
@@ -603,6 +285,117 @@ def Xform "tron2b_dam" (
             token isaac:robotType = "Manipulator"
             append rel isaac:physics:robotJoints = </tron2b_dam/Upper>
             append rel isaac:physics:robotLinks = </tron2b_dam/Upper>
+        }
+    }
+}
+
+# Wrist-to-gripper mount shared by all enabled Physics backends.
+class "DAM_GripperMount"
+{
+    over "Upper"
+    {
+        over "Arm_Left"
+        {
+            over "Geometry"
+            {
+                over "arm_base"
+                {
+                    over "proximal_pitch_Link"
+                    {
+                        over "proximal_roll_Link"
+                        {
+                            over "proximal_yaw_Link"
+                            {
+                                over "elbow_Link"
+                                {
+                                    over "wrist_yaw_Link"
+                                    {
+                                        over "wrist_pitch_Link"
+                                        {
+                                            over "wrist_roll_Link"
+                                            {
+                                                over "tcp"
+                                                {
+                                                    over "Gripper"
+                                                    {
+                                                        over "Geometry"
+                                                        {
+                                                            over "wrist_roll_Link"
+                                                            {
+                                                                over "grasper_base_Link"
+                                                                {
+                                                                    over "AssemblerFixedJoint"
+                                                                    {
+                                                                        rel physics:body0 = </DAM_GripperMount/Upper/Arm_Left/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
+                                                                        point3f physics:localPos0 = (-0.0317, 0, -0.0812)
+                                                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Arm_Right"
+        {
+            over "Geometry"
+            {
+                over "arm_base"
+                {
+                    over "proximal_pitch_Link"
+                    {
+                        over "proximal_roll_Link"
+                        {
+                            over "proximal_yaw_Link"
+                            {
+                                over "elbow_Link"
+                                {
+                                    over "wrist_yaw_Link"
+                                    {
+                                        over "wrist_pitch_Link"
+                                        {
+                                            over "wrist_roll_Link"
+                                            {
+                                                over "tcp"
+                                                {
+                                                    over "Gripper"
+                                                    {
+                                                        over "Geometry"
+                                                        {
+                                                            over "wrist_roll_Link"
+                                                            {
+                                                                over "grasper_base_Link"
+                                                                {
+                                                                    over "AssemblerFixedJoint"
+                                                                    {
+                                                                        rel physics:body0 = </DAM_GripperMount/Upper/Arm_Right/Geometry/arm_base/proximal_pitch_Link/proximal_roll_Link/proximal_yaw_Link/elbow_Link/wrist_yaw_Link/wrist_pitch_Link/wrist_roll_Link>
+                                                                        point3f physics:localPos0 = (-0.0317, 0, -0.0812)
+                                                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

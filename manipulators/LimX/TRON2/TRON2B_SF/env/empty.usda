@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    defaultPrim = "tron2b_sf"
+    startTimeCode = 0
+    endTimeCode = 1000000
+    timeCodesPerSecond = 60
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2b_sf" (
+    prepend references = @../TRON2B_SF.usda@
+) {}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["PhysxSceneAPI", "NewtonSceneAPI"]
+)
+{
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+    uint physxScene:timeStepsPerSecond = 200
+}
+
+def Cube "Ground" (
+    prepend apiSchemas = ["PhysicsCollisionAPI"]
+)
+{
+    double size = 1
+    double3 xformOp:translate = (0, 0, -0.750630000)
+    double3 xformOp:scale = (6, 6, 0.05)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+}
+
+def DomeLight "DomeLight"
+{
+    float inputs:intensity = 600
+}
+
+# Fix the torso in place for the passive leg preview.
+def PhysicsFixedJoint "ParkedTorso"
+{
+    rel physics:body1 = </tron2b_sf/Torso/Geometry/base_link>
+    point3f physics:localPos0 = (0, 0, 0)
+    point3f physics:localPos1 = (0, 0, 0)
+}

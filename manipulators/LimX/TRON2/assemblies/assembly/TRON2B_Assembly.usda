@@ -1,0 +1,93 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "FaSim TRON2B component assembly"
+    }
+    defaultPrim = "tron2b_upper"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Xform "tron2b_upper" (
+    variants = {
+        string Physics = "physx"
+        string Sensor = "sensors"
+        string Torso = "v1"
+        string Body = "upper"
+        string Head = "v1"
+    }
+    prepend variantSets = ["Physics", "Head", "Sensor", "Torso", "Body"]
+)
+{
+    variantSet "Physics" = {
+        "none" {
+        }
+        "physics" (
+            prepend payload = @./payloads/Physics/physx.usda@
+        ) {
+        }
+        "physx" (
+            prepend payload = @./payloads/Physics/physx.usda@
+        ) {
+        }
+        "mujoco" (
+            prepend payload = @./payloads/Physics/mujoco.usda@
+        ) {
+        }
+    }
+
+    variantSet "Sensor" = {
+        "none" {
+        }
+        "sensors" (
+            prepend payload = [
+                @../../components/TRON2B_Head/payloads/Mount/sensor.usda@,
+                @../../components/TRON2B_Torso/payloads/Mount/sensor.usda@,
+            ]
+        ) {
+        }
+    }
+
+    variantSet "Torso" = {
+        "none" {
+        }
+        "v1" (
+            prepend payload = @../../components/TRON2B_Torso/payloads/Mount/robot_root.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </tron2b_upper/Torso>
+            prepend rel isaac:physics:robotLinks = </tron2b_upper/Torso>
+        }
+    }
+
+    variantSet "Body" = {
+        "none" {
+        }
+        "upper" (
+            prepend payload = @../../components/TRON2B_Arm/payloads/Mount/torso.usda@
+        ) {
+            # Dual arms as robot-root children; EE on each arm (W2-style).
+            prepend rel isaac:physics:robotJoints = [
+                </tron2b_upper/Arm_Left>,
+                </tron2b_upper/Arm_Right>,
+            ]
+            prepend rel isaac:physics:robotLinks = [
+                </tron2b_upper/Arm_Left>,
+                </tron2b_upper/Arm_Right>,
+            ]
+        }
+    }
+
+    variantSet "Head" = {
+        "none" {
+        }
+        "v1" (
+            prepend payload = @../../components/TRON2B_Head/payloads/Mount/torso.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </tron2b_upper/Head_V1>
+            prepend rel isaac:physics:robotLinks = </tron2b_upper/Head_V1>
+        }
+    }
+}

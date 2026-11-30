@@ -1,10 +1,29 @@
 #usda 1.0
 (
     defaultPrim = "tron2_dam_lift"
+    kilogramsPerUnit = 1
     metersPerUnit = 1
-    upAxis = "Z"
     subLayers = [
-        @./materials.usda@,
-        @./base.usdc@,
+        @./instances.usda@,
+        @./materials.usda@
     ]
+    upAxis = "Z"
 )
+
+def Xform "tron2_dam_lift"
+{
+    def "Geometry"
+    {
+        def Xform "lift_stand_Link"
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "lift_platform_Link"
+        {
+            double3 xformOp:translate = (0.176, 0, 0.99125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

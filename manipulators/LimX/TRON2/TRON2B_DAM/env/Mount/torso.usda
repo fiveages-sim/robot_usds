@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    defaultPrim = "mobile_base_dam"
+)
+
+def Xform "mobile_base_dam" (
+    prepend references = [
+        @../../../components/TRON2_Mobile_Base/TRON2_Mobile_Base.usda@,
+        @../../../components/TRON2_Mobile_Base/payloads/Mount/torso.usda@,
+    ]
+)
+{
+    over "CollisionGroups"
+    {
+        over "NonDexHand"
+        {
+            prepend rel collection:colliders:includes = [
+                </mobile_base_dam/Ranger_Air>,
+                </mobile_base_dam/Lift>,
+            ]
+        }
+    }
+    # Nominal mount offset at lift_Joint = 0.611 m, shared by head and arms.
+    over "Torso"
+    {
+        double3 xformOp:translate = (0.2114244, 0, 1.2666)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        over "Physics"
+        {
+            over "root_joint" ( active = false ) {}
+        }
+        over "Geometry"
+        {
+            over "base_link" (
+                delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+            ) {}
+        }
+    }
+
+    string Physics = "physx"
+    over "Head_V1"
+    {
+        double3 xformOp:translate = (0.2114244, 0, 1.2666)
+    }
+    over "Arm_Left"
+    {
+        double3 xformOp:translate = (0.2114244, 0, 1.2666)
+    }
+    over "Arm_Right"
+    {
+        double3 xformOp:translate = (0.2114244, 0, 1.2666)
+    }
+}

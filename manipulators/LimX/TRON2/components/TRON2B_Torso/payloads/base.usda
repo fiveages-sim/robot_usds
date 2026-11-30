@@ -17,6 +17,7 @@
 )
 
 def Xform "tron2b_torso" (
+    prepend references = @./Mount/sensor.usda@</sensor_frames>
     prepend apiSchemas = ["GeomModelAPI"]
     assetInfo = {
         string name = "tron2b_torso"
@@ -263,21 +264,7 @@ def Xform "tron2b_torso" (
                 }
             }
 
-            def Xform "base_imu"
-            {
-                quatf xformOp:orient = (1, 0, 0, 0)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
 
-            def Xform "body_camera"
-            {
-                quatf xformOp:orient = (0.38511795, 0.5930296, -0.5930296, -0.38511798)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.0968, 0.01759, -0.00409)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
         }
     }
 

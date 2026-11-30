@@ -11,7 +11,8 @@
     metersPerUnit = 1
     startTimeCode = 0
     subLayers = [
-        @./robot.usda@
+        @./robot.usda@,
+        @./Physics/collisions.usda@
     ]
     upAxis = "Z"
 )
@@ -985,19 +986,6 @@ def Xform "tron2b_base" (
                     {
                     }
                 }
-            }
-
-            def Cube "box" (
-                prepend apiSchemas = ["PhysicsCollisionAPI"]
-            )
-            {
-                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-                uniform token purpose = "guide"
-                double size = 1
-                quatf xformOp:orient = (1, 0, 0, 0)
-                float3 xformOp:scale = (0.121, 0.085, 0.98)
-                double3 xformOp:translate = (0, 0, -0.45862)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
         }
     }

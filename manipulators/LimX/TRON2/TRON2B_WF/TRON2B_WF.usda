@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "tron2b_wf"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2b_wf" (
+    prepend references = [
+        @../components/TRON2B_Legs/wheel_leg/payloads/Mount/torso.usda@,
+        @../assemblies/assembly/payloads/Physics/physx.usda@,
+        @../components/TRON2B_Torso/payloads/Mount/robot_root.usda@,
+    ]
+    prepend variantSets = "Sensor"
+    variants = { string Sensor = "sensors" }
+)
+{
+    variantSet "Sensor" = {
+        "none" {}
+        "sensors" (
+            prepend payload = @../components/TRON2B_Torso/payloads/Mount/sensor.usda@
+        ) {}
+    }
+}

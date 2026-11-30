@@ -1,0 +1,72 @@
+#usda 1.0
+(
+    defaultPrim = "tron2b_lower"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2b_lower" (
+    prepend references = [
+        @../Physics/physics.usda@,
+        @../base.usda@
+    ]
+)
+{
+    over "Torso"
+    {
+        over "Physics"
+        {
+            over "root_joint" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Lower_SF"
+    {
+        def Scope "Physics"
+        {
+            def PhysicsRevoluteJoint "proximal_pitch_L_Joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </tron2b_lower/Torso/Geometry/base_link>
+                rel physics:body1 = </tron2b_lower/Lower_SF/Geometry/proximal_pitch_L_Link>
+                point3f physics:localPos0 = (-0.00044, 0.09497, 0.05446)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, 0.061628185, 0.70441604)
+                quatf physics:localRot1 = (0.70710677, -0, 0.061628185, 0.70441604)
+                float physics:lowerLimit = -180
+                float physics:upperLimit = 149
+                custom float source:effortLimit = 200
+                custom float source:velocityLimit = 17.0693
+            }
+
+            def PhysicsRevoluteJoint "proximal_pitch_R_Joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </tron2b_lower/Torso/Geometry/base_link>
+                rel physics:body1 = </tron2b_lower/Lower_SF/Geometry/proximal_pitch_R_Link>
+                point3f physics:localPos0 = (-0.00044, -0.09497, 0.05446)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.70710677, 0, -0.061628185, 0.70441604)
+                quatf physics:localRot1 = (0.70710677, 0, -0.061628185, 0.70441604)
+                float physics:lowerLimit = -180
+                float physics:upperLimit = 149
+                custom float source:effortLimit = 200
+                custom float source:velocityLimit = 17.0693
+            }
+        }
+    }
+
+    over "CollisionGroups"
+    {
+        over "NonDexHand"
+        {
+            custom rel collection:colliders:includes
+            prepend rel collection:colliders:includes = </tron2b_lower/Lower_SF>
+        }
+    }
+}

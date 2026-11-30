@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "chassis_sensors"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @../instances.usda@,
+        @../materials.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "chassis_sensors"
+{
+    def "Geometry"
+    {
+        def Xform "lidar_F_Link"
+        {
+            quatd xformOp:orient = (0.9238795325107985, 0, 0, -0.3826834323662685)
+            double3 xformOp:translate = (0.2, -0.175, 0.268)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "lidar_B_Link"
+        {
+            quatd xformOp:orient = (0.38268343245394154, 0, 0, 0.9238795324744832)
+            double3 xformOp:translate = (-0.2, 0.175, 0.268)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "chassis_camera_Link"
+        {
+            quatd xformOp:orient = (0.9975640502598243, 0, -0.06975647374412532, 0)
+            double3 xformOp:translate = (0.2643206909, 0, 0.1697530306)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Camera "chassis_camera"
+            {
+                float2 clippingRange = (0.02, 30)
+                float focalLength = 16
+                float horizontalAperture = 24
+                uniform token projection = "perspective"
+                float verticalAperture = 13.5
+                quatd xformOp:orient = (0.5, 0.5, -0.5, -0.5)
+                double3 xformOp:translate = (0.006, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+}

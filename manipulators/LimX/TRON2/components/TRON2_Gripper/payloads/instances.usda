@@ -7,6 +7,9 @@
     kilogramsPerUnit = 1
     metersPerUnit = 1
     startTimeCode = 0
+    subLayers = [
+        @./Physics/collisions.usda@
+    ]
     upAxis = "Z"
 )
 
@@ -17,13 +20,11 @@ def Scope "Instances"
     )
     {
         over "tn__base002_VB" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__base002_VB/VisualMaterials/metal_medium_gray>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -42,13 +43,11 @@ def Scope "Instances"
     )
     {
         over "tn__base001_VB" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__base001_VB/VisualMaterials/metal_medium_gray>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -67,13 +66,11 @@ def Scope "Instances"
     )
     {
         over "tn__base003_VB" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__base003_VB/VisualMaterials/metal_medium_gray>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -92,13 +89,11 @@ def Scope "Instances"
     )
     {
         over "tn__base003_1_zD" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__base003_1_zD/VisualMaterials/accent_red>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -117,13 +112,11 @@ def Scope "Instances"
     )
     {
         over "crank" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/crank/VisualMaterials/metal_medium_gray_1>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -142,13 +135,11 @@ def Scope "Instances"
     )
     {
         over "tn__jaw002_k9" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__jaw002_k9/VisualMaterials/polymer_matte_black>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -166,21 +157,8 @@ def Scope "Instances"
         prepend references = @./geometries.usd@</Geometries/tn__jaw002_k9>
     )
     {
-        over "tn__jaw002_k9" (
-            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysxCollisionAPI", "PhysicsMaterialAPI", "PhysxMaterialAPI"]
-        )
+        over "tn__jaw002_k9"
         {
-            token physics:approximation = "convexHull"
-            bool physics:collisionEnabled = 1
-            # Polymer jaw pad — match grasp_table object μ for reliable pinch.
-            float physics:dynamicFriction = 1.6
-            float physics:restitution = 0
-            float physics:staticFriction = 2
-            float physxCollision:contactOffset = 0.002
-            float physxCollision:restOffset = 0.0
-            uniform token physxMaterial:frictionCombineMode = "max"
-            bool physxMaterial:improvePatchFriction = 1
-            uniform token physxMaterial:restitutionCombineMode = "min"
             uniform token purpose = "guide"
         }
     }
@@ -190,13 +168,11 @@ def Scope "Instances"
     )
     {
         over "tn__jaw001_k9" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/tn__jaw001_k9/VisualMaterials/polymer_matte_black>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -214,20 +190,8 @@ def Scope "Instances"
         prepend references = @./geometries.usd@</Geometries/tn__jaw001_k9>
     )
     {
-        over "tn__jaw001_k9" (
-            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysxCollisionAPI", "PhysicsMaterialAPI", "PhysxMaterialAPI"]
-        )
+        over "tn__jaw001_k9"
         {
-            token physics:approximation = "convexHull"
-            bool physics:collisionEnabled = 1
-            float physics:dynamicFriction = 1.6
-            float physics:restitution = 0
-            float physics:staticFriction = 2
-            float physxCollision:contactOffset = 0.002
-            float physxCollision:restOffset = 0.0
-            uniform token physxMaterial:frictionCombineMode = "max"
-            bool physxMaterial:improvePatchFriction = 1
-            uniform token physxMaterial:restitutionCombineMode = "min"
             uniform token purpose = "guide"
         }
     }
@@ -237,13 +201,11 @@ def Scope "Instances"
     )
     {
         over "bar" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/bar/VisualMaterials/metal_medium_gray_2>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"
@@ -262,13 +224,11 @@ def Scope "Instances"
     )
     {
         over "nut" (
-            apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            bool physics:collisionEnabled = 0
             custom rel material:binding
             prepend rel material:binding = </Instances/nut/VisualMaterials/metal_medium_gray_3>
-            token physics:approximation = "convexHull"
         }
 
         def Scope "VisualMaterials"

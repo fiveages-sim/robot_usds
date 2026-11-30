@@ -1,0 +1,78 @@
+#usda 1.0
+(
+    relocates = {
+        </RightJoints/Physics/left_grasper_bar_left_Joint>: </RightJoints/Physics/right_grasper_bar_left_Joint>,
+        </RightJoints/Physics/left_grasper_bar_right_Joint>: </RightJoints/Physics/right_grasper_bar_right_Joint>,
+        </RightJoints/Physics/left_grasper_crank_right_Joint>: </RightJoints/Physics/right_grasper_crank_right_Joint>,
+        </RightJoints/Physics/left_grasper_jaw_left_Joint>: </RightJoints/Physics/right_grasper_jaw_left_Joint>,
+        </RightJoints/Physics/left_grasper_jaw_right_Joint>: </RightJoints/Physics/right_grasper_jaw_right_Joint>,
+        </RightJoints/Physics/left_grasper_nut_Joint>: </RightJoints/Physics/right_grasper_nut_Joint>,
+        </RightJoints/Physics/left_grasper_tip_left_Joint>: </RightJoints/Physics/right_grasper_tip_left_Joint>,
+        </RightJoints/Physics/left_grasper_tip_right_Joint>: </RightJoints/Physics/right_grasper_tip_right_Joint>,
+        </RightJoints/Physics/left_gripper_joint>: </RightJoints/Physics/right_gripper_joint>
+    }
+)
+
+def Xform "Left" (
+    prepend variantSets = "Physics"
+)
+{
+    variantSet "Physics" = {
+        "mujoco" (
+            prepend references = </LeftJoints>
+        ) {
+
+        }
+        "none" {
+
+        }
+        "physics" (
+            prepend references = </LeftJoints>
+        ) {
+
+        }
+        "physx" (
+            prepend references = </LeftJoints>
+        ) {
+
+        }
+    }
+}
+
+def Xform "Right" (
+    prepend variantSets = "Physics"
+)
+{
+    variantSet "Physics" = {
+        "mujoco" (
+            prepend references = </RightJoints>
+        ) {
+
+        }
+        "none" {
+
+        }
+        "physics" (
+            prepend references = </RightJoints>
+        ) {
+
+        }
+        "physx" (
+            prepend references = </RightJoints>
+        ) {
+
+        }
+    }
+}
+
+def Xform "RightJoints" (
+    prepend references = </LeftJoints>
+)
+{
+}
+
+def Xform "LeftJoints" (
+    prepend references = @../Physics/side_joints.usda@</SideJoints>
+)
+{
+}

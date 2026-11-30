@@ -41,53 +41,103 @@
 
 def Xform "tron2_assembly" (
     prepend references = [
-        @../components/TRON2B_Upper/payloads/Physics/physx.usda@,
-        @../components/TRON2B_Upper/payloads/Sensor/sensors.usda@,
-        @../components/TRON2B_Torso/payloads/Mount/v1.usda@,
+        @../assemblies/assembly/payloads/Physics/physx.usda@,
+        @../components/TRON2B_Torso/payloads/Mount/robot_root.usda@,
     ]
     # Base takes precedence over the head and arm mounts when using the lift.
-    prepend variantSets = ["Base", "Head", "Upper", "Lower", "Rear"]
+    prepend variantSets = ["Base", "Head", "Upper", "Sensor", "Rear"]
     variants = {
         string Head = "none"
         string Upper = "none"
         string Lower = "none"
         string Base = "none"
+        string Sensor = "sensors"
         string Rear = "none"
     }
 )
 {
     variantSet "Head" = {
         "none" {}
-        "v1" ( prepend payload = @../components/TRON2B_Head/payloads/Mount/v1.usda@ ) {}
+        "v1" ( prepend payload = @../components/TRON2B_Head/payloads/Mount/torso.usda@ ) {}
     }
 
     variantSet "Upper" = {
         "none" {}
-        "dual_arms" ( prepend payload = @../components/TRON2B_Arm/payloads/Mount/upper.usda@ )
+        "dual_arms" ( prepend payload = @../components/TRON2B_Arm/payloads/Mount/torso.usda@ )
         {
             over "Arm_Left" ( variants = { string EE = "none" } ) {}
             over "Arm_Right" ( variants = { string EE = "none" } ) {}
         }
     }
 
-    # Reserved for wheel-legged and bipedal modules.
-    variantSet "Lower" = {
-        "none" {}
+    variantSet "Sensor" = {
+        "none" {
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = false ) {}
+                    }
+                }
+            }
+        }
+        "sensors" (
+            prepend payload = [
+                @../components/TRON2B_Head/payloads/Mount/sensor.usda@,
+                @../components/TRON2B_Torso/payloads/Mount/sensor.usda@,
+            ]
+        ) {
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = true ) {}
+                    }
+                }
+            }
+        }
     }
 
     # Ground translate is authored per Base variant so each bottom meets the floor.
     variantSet "Base" = {
-        "none" {
-            over "Ground" {
-                double3 xformOp:translate = (0, 0, -1.25035)
+        # The torso accepts a base or a leg assembly at this interface.
+        "none" ( prepend variantSets = "Lower" ) {
+            variantSet "Lower" = {
+                "none" {
+                    over "Ground" {
+                        double3 xformOp:translate = (0, 0, -1.25035)
+                    }
+                }
+                "SF" (
+                    prepend payload = @../components/TRON2B_Legs/feet_leg/payloads/Mount/torso.usda@
+                ) {
+                    over "Ground" {
+                        double3 xformOp:translate = (0, 0, -0.750630000)
+                    }
+
+                    def PhysicsFixedJoint "ParkedTorso"
+                    {
+                        rel physics:body1 = </tron2_assembly/Torso/Geometry/base_link>
+                    }
+                }
+                "WF" (
+                    prepend payload = @../components/TRON2B_Legs/wheel_leg/payloads/Mount/torso.usda@
+                ) {
+                    over "Ground" {
+                        double3 xformOp:translate = (0, 0, -0.776890001)
+                    }
+
+                    def PhysicsFixedJoint "ParkedTorso"
+                    {
+                        rel physics:body1 = </tron2_assembly/Torso/Geometry/base_link>
+                    }
+                }
             }
         }
-        "Fixed_Base_DACH" ( prepend payload = @../components/TRON2_Fixed_Base/payloads/Mount/dach.usda@ ) {
+        "Fixed_Base_DACH" ( prepend payload = @../components/TRON2_Fixed_Base/payloads/Mount/torso.usda@ ) {
             over "Ground" {
                 double3 xformOp:translate = (0, 0, -1.22535)
             }
         }
-        "Mobile_Base_DAM" ( prepend payload = @../components/TRON2_Mobile_Base/payloads/Mount/torso.usda@ )
+        "Mobile_Base_DAM" ( prepend payload = @../TRON2B_DAM/env/Mount/torso.usda@ )
         {
             over "Ground" {
                 double3 xformOp:translate = (0, 0, -0.025)
