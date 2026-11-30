@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_dam_lift"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2_dam_lift" (
+    prepend references = @./payloads/base.usda@
+    prepend variantSets = "Physics"
+    variants = { string Physics = "physx" }
+)
+{
+    variantSet "Physics" = {
+        "none" {}
+        "physics" ( prepend payload = @./payloads/Physics/physics.usda@ ) {}
+        "physx" ( prepend payload = @./payloads/Physics/physx.usda@ ) {}
+        "mujoco" ( prepend payload = @./payloads/Physics/mujoco.usda@ ) {}
+    }
+}

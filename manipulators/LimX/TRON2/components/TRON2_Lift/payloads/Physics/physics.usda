@@ -1,0 +1,63 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_dam_lift"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./collisions.usdc@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "tron2_dam_lift" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    custom rel isaac:physics:robotJoints = </tron2_dam_lift/Physics/lift_Joint>
+    custom rel isaac:physics:robotLinks = [
+        </tron2_dam_lift/Geometry/lift_stand_Link>,
+        </tron2_dam_lift/Geometry/lift_platform_Link>,
+    ]
+    custom token isaac:robotType = "Default"
+
+    def "Geometry"
+    {
+        def "lift_stand_Link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "IsaacLinkAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.044921, 0.000071, 0.343986)
+            float3 physics:diagonalInertia = (0.2518451, 3.0157177, 3.0800002)
+            float physics:mass = 31.316
+            quatf physics:principalAxes = (-0.51409143, 0.51513225, 0.48453027, 0.48536497)
+        }
+
+        def "lift_platform_Link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "IsaacLinkAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.070175, 0.00067, -0.080003)
+            float3 physics:diagonalInertia = (0.0232169, 0.060526848, 0.06670881)
+            float physics:mass = 4.744
+            quatf physics:principalAxes = (0.002387855, 0.96157235, -0.0039747073, 0.2745125)
+        }
+    }
+
+    def "Physics"
+    {
+        def PhysicsPrismaticJoint "lift_Joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </tron2_dam_lift/Geometry/lift_stand_Link>
+            rel physics:body1 = </tron2_dam_lift/Geometry/lift_platform_Link>
+            point3f physics:localPos0 = (0.176, 0, 0.38025)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 0.611
+        }
+    }
+}
+

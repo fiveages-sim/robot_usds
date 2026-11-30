@@ -1,0 +1,120 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "FaSim TRON2B component assembly"
+    }
+    defaultPrim = "tron2b_upper"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Xform "tron2b_upper" (
+    variants = {
+        string Physics = "physx"
+        string ROS = "none"
+        string Sensor = "sensors"
+        string Torso = "v1"
+        string Body = "upper"
+        string Head = "v1"
+        string Robot = "robot"
+    }
+    # Head before ROS so Head=v1 can over ROS2ControlLaunch inputs:mode → full_body.
+    prepend variantSets = ["Physics", "Head", "ROS", "Sensor", "Torso", "Body"]
+    append variantSets = ["Robot"]
+)
+{
+    variantSet "Physics" = {
+        "none" {
+        }
+        "physics" (
+            prepend payload = @./payloads/Physics/physx.usda@
+        ) {
+        }
+        "physx" (
+            prepend payload = @./payloads/Physics/physx.usda@
+        ) {
+        }
+        "mujoco" (
+            prepend payload = @./payloads/Physics/mujoco.usda@
+        ) {
+        }
+    }
+
+    variantSet "ROS" = {
+        "none" {
+        }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
+        ) {
+        }
+        "ros2" (
+            prepend payload = @./payloads/ROS/ros2.usda@
+        ) {
+        }
+    }
+
+    variantSet "Sensor" = {
+        "none" {
+        }
+        "sensors" (
+            prepend payload = @./payloads/Sensor/sensors.usda@
+        ) {
+        }
+    }
+
+    variantSet "Torso" = {
+        "none" {
+        }
+        "v1" (
+            prepend payload = @../TRON2B_Torso/payloads/Mount/v1.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </tron2b_upper/Torso>
+            prepend rel isaac:physics:robotLinks = </tron2b_upper/Torso>
+        }
+    }
+
+    variantSet "Body" = {
+        "none" {
+        }
+        "upper" (
+            prepend payload = @../TRON2B_Arm/payloads/Mount/upper.usda@
+        ) {
+            # Dual arms as robot-root children; EE on each arm (W2-style).
+            prepend rel isaac:physics:robotJoints = [
+                </tron2b_upper/Arm_Left>,
+                </tron2b_upper/Arm_Right>,
+            ]
+            prepend rel isaac:physics:robotLinks = [
+                </tron2b_upper/Arm_Left>,
+                </tron2b_upper/Arm_Right>,
+            ]
+        }
+        "lower" (
+            prepend payload = @./payloads/Body/lower.usda@
+        ) {
+        }
+    }
+
+    variantSet "Head" = {
+        "none" {
+        }
+        "v1" (
+            prepend payload = @../TRON2B_Head/payloads/Mount/v1.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </tron2b_upper/Head_V1>
+            prepend rel isaac:physics:robotLinks = </tron2b_upper/Head_V1>
+        }
+    }
+
+    variantSet "Robot" = {
+        "none" {
+        }
+        "robot" (
+            prepend payload = @./payloads/Robot/robot.usda@
+        ) {
+        }
+    }
+}
