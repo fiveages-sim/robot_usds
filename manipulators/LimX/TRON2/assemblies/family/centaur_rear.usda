@@ -1,0 +1,275 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_family"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2_family"
+{
+    def Xform "Rear_Transition" (
+        prepend payload = @../../components/TRON2B_Centaur_Rear/TRON2B_Centaur_Rear.usda@
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.39115, 0, -0.00492)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Xform "Rear" (
+        prepend payload = [
+            @../../components/TRON2B_Legs/feet_leg/payloads/Mount/torso.usda@,
+            @../../components/TRON2B_Torso/payloads/Mount/robot_root.usda@
+        ]
+    )
+    {
+        quatd xformOp:orient = (0, 0.707106781187, 0, 0.707106781187)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.7823, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "CollisionGroups" (
+            active = false
+        )
+        {
+        }
+
+        over "Torso"
+        {
+            over "Physics"
+            {
+                over "root_joint" (
+                    active = false
+                )
+                {
+                }
+
+                over "base_imu_Joint"
+                {
+                    quatf physics:localRot0 = (0, 0.70710677, 0, 0.70710677)
+                }
+            }
+
+            over "Geometry"
+            {
+                over "base_link" (
+                    delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+                )
+                {
+                    over "base_imu"
+                    {
+                        quatf xformOp:orient = (0, 0.70710677, 0, 0.70710677)
+                    }
+                }
+            }
+        }
+
+        over "Lower_SF"
+        {
+            over "Geometry"
+            {
+                over "proximal_pitch_L_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (1.0408340855860845e-15, -0.08715539109985723, -0.9961947602505389, 0), (0.08715544207260571, 0.9924039333596797, -0.08682373808033779, 0), (0.9961946930036992, -0.08682379472004736, 0.0075960666403196014, 0), (-0.00044000049071836483, 0.09497000004216972, 0.054460000482003834, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "proximal_roll_L_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (1.0408340855860845e-15, -0.08715539109985723, -0.9961947602505389, 0), (0.08715544207260571, 0.9924039333596797, -0.08682373808033779, 0), (0.9961946930036992, -0.08682379472004736, 0.0075960666403196014, 0), (-0.00043748014240007, 0.17064765050660333, 0.08317354939764343, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "proximal_yaw_L_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.00015218306703109404, 0.08888732320554744, 0.9960417075414464, 0), (-0.08715530926779727, -0.9922503070765015, 0.08856229275422162, 0), (0.9961946929984898, -0.08682380074573294, 0.007595998448968094, 0), (-0.1347245247592697, 0.1792836283017282, 0.04708354443369822, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "knee_L_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.00015218306703109404, 0.08888732320554744, 0.9960417075414464, 0), (-0.08715530926779727, -0.9922503070765015, 0.08856229275422162, 0), (0.9961946929984898, -0.08682380074573294, 0.007595998448968094, 0), (-0.34632597705917006, 0.2292653457251281, 0.03863958159845471, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "ankle_pitch_L_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.00015218306703109404, 0.08888732320554744, 0.9960417075414464, 0), (-0.08715530926779727, -0.9922503070765015, 0.08856229275422162, 0), (0.9961946929984898, -0.08682380074573294, 0.007595998448968094, 0), (-0.7013863528111665, 0.18722766525489545, 0.046461193145003854, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "proximal_pitch_R_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (1.0130785099704553e-15, 0.08715544752403723, -0.9961947553140813, 0), (-0.08715538564842572, 0.9924039333596795, 0.08682379472004911, 0), (0.9961946979401567, 0.08682373808033954, 0.007596066640319921, 0), (-0.0004400004907181067, -0.09497000004216971, 0.054460000482004056, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "proximal_roll_R_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (1.0130785099704553e-15, 0.08715544752403723, -0.9961947553140813, 0), (-0.08715538564842572, 0.9924039333596795, 0.08682379472004911, 0), (0.9961946979401567, 0.08682373808033954, 0.007596066640319921, 0), (-0.00043748427070613354, -0.17064765213307231, 0.08317354511127095, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "proximal_yaw_R_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.0001521829685527345, -0.08888737962964538, 0.9960417025061414, 0), (0.08715525284370322, -0.9922503069780226, -0.08856234938523094, 0), (0.9961946979349474, 0.08682374410602897, 0.007595998448968755, 0), (-0.1347245295530102, -0.1792836203070335, 0.04708354032108897, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "knee_R_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.0001521829685527345, -0.08888737962964538, 0.9960417025061414, 0), (0.08715525284370322, -0.9922503069780226, -0.08856234938523094, 0), (0.9961946979349474, 0.08682374410602897, 0.007595998448968755, 0), (-0.346325984714771, -0.22926532531273122, 0.03863957569945742, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+
+                over "ankle_pitch_R_Link"
+                {
+                    matrix4d xformOp:transform:centaurPose = ( (0.0001521829685527345, -0.08888737962964538, 0.9960417025061414, 0), (0.08715525284370322, -0.9922503069780226, -0.08856234938523094, 0), (0.9961946979349474, 0.08682374410602897, 0.007595998448968755, 0), (-0.7013863580562141, -0.187227625251522, 0.04646119137974969, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform:centaurPose"]
+                }
+            }
+
+            over "Physics"
+            {
+                over "proximal_pitch_L_Joint" (
+                    prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 90
+                    float state:angular:physics:position = 90
+                }
+
+                over "proximal_pitch_R_Joint" (
+                    prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 90
+                    float state:angular:physics:position = 90
+                }
+
+                over "proximal_yaw_L_Joint" (
+                    prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 70
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 179.9
+                    float state:angular:physics:position = 179.9
+                }
+
+                over "proximal_yaw_R_Joint" (
+                    prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 70
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = -179.9
+                    float state:angular:physics:position = -179.9
+                }
+
+                over "proximal_roll_L_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "knee_L_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "ankle_pitch_L_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 70
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "proximal_roll_R_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "knee_R_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 200
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "ankle_pitch_R_Joint" (
+                    prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                )
+                {
+                    float drive:angular:physics:damping = 100
+                    float drive:angular:physics:maxForce = 70
+                    float drive:angular:physics:stiffness = 1800
+                    float drive:angular:physics:targetPosition = 0
+                }
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+        def PhysicsFixedJoint "FrontToRearTransition"
+        {
+            rel physics:body0 = </tron2_family/Torso/Geometry/base_link>
+            rel physics:body1 = </tron2_family/Rear_Transition/Geometry/link>
+            bool physics:excludeFromArticulation = 0
+            point3f physics:localPos0 = (-0.00492, 0, 0.39115)
+            quatf physics:localRot0 = (0.70710677, 0, 0.70710677, 0)
+        }
+
+        def PhysicsFixedJoint "TransitionToRearTorso"
+        {
+            rel physics:body0 = </tron2_family/Rear_Transition/Geometry/link>
+            rel physics:body1 = </tron2_family/Rear/Torso/Geometry/base_link>
+            bool physics:excludeFromArticulation = 0
+            point3f physics:localPos0 = (-0.39115, 0, 0.00492)
+            quatf physics:localRot0 = (0, 0.70710677, 0, 0.70710677)
+        }
+    }
+
+    over "CollisionGroups"
+    {
+        over "NonDexHand"
+        {
+            prepend rel collection:colliders:includes = [
+                </tron2_family/Rear_Transition>,
+                </tron2_family/Rear/Torso>,
+                </tron2_family/Rear/Lower_SF>,
+            ]
+        }
+    }
+}

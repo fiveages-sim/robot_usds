@@ -40,91 +40,53 @@
 )
 
 def Xform "tron2_assembly" (
-    prepend references = [
-        @../assemblies/assembly/payloads/Physics/physx.usda@,
-        @../components/TRON2B_Torso/payloads/Mount/robot_root.usda@,
-    ]
-    # Base takes precedence over the head and arm mounts when using the lift.
-    prepend variantSets = ["Base", "Head", "Upper", "Sensor", "Rear"]
-    variants = {
-        string Head = "none"
-        string Upper = "none"
-        string Lower = "none"
-        string Base = "none"
-        string Sensor = "sensors"
-        string Rear = "none"
-    }
+    prepend references = @../assemblies/family/TRON2_Family.usda@
+    prepend variantSets = "Base"
 )
 {
-    variantSet "Head" = {
-        "none" {}
-        "v1" ( prepend payload = @../components/TRON2B_Head/payloads/Mount/torso.usda@ ) {}
-    }
-
-    variantSet "Upper" = {
-        "none" {}
-        "dual_arms" ( prepend payload = @../components/TRON2B_Arm/payloads/Mount/torso.usda@ )
-        {
-            over "Arm_Left" ( variants = { string EE = "none" } ) {}
-            over "Arm_Right" ( variants = { string EE = "none" } ) {}
-        }
-    }
-
-    variantSet "Sensor" = {
-        "none" {
-            over "Ranger_Air" {
-                over "Geometry" {
-                    over "chassis_Link" {
-                        over "Sensors" ( active = false ) {}
-                    }
-                }
-            }
-        }
-        "sensors" (
-            prepend payload = [
-                @../components/TRON2B_Head/payloads/Mount/sensor.usda@,
-                @../components/TRON2B_Torso/payloads/Mount/sensor.usda@,
-            ]
-        ) {
-            over "Ranger_Air" {
-                over "Geometry" {
-                    over "chassis_Link" {
-                        over "Sensors" ( active = true ) {}
-                    }
-                }
-            }
-        }
-    }
-
-    # Ground translate is authored per Base variant so each bottom meets the floor.
     variantSet "Base" = {
-        # The torso accepts a base or a leg assembly at this interface.
-        "none" ( prepend variantSets = "Lower" ) {
+        "none" (prepend variantSets = ["Upper", "Lower"]) {
+            variantSet "Upper" = {
+                "centaur" (prepend variantSets = "Lower") {
+                    variantSet "Lower" = {
+                        "WF" {
+                            over "Ground"
+                            {
+                                double3 xformOp:translate:wheelClearance = (0, 0, -0.0212)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:wheelClearance", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+                    }
+                    over "Ground"
+                    {
+                        double3 xformOp:translate = (0, 0, -0.799)
+                    }
+                    over "ParkedTorso"
+                    {
+                        quatf physics:localRot0 = (0.707106781, 0, -0.707106781, 0)
+                    }
+                }
+            }
+
             variantSet "Lower" = {
                 "none" {
                     over "Ground" {
                         double3 xformOp:translate = (0, 0, -1.25035)
                     }
                 }
-                "SF" (
-                    prepend payload = @../components/TRON2B_Legs/feet_leg/payloads/Mount/torso.usda@
-                ) {
+                "SF" {
                     over "Ground" {
-                        double3 xformOp:translate = (0, 0, -0.750630000)
+                        double3 xformOp:translate = (0, 0, -0.75063)
                     }
-
                     def PhysicsFixedJoint "ParkedTorso"
                     {
                         rel physics:body1 = </tron2_assembly/Torso/Geometry/base_link>
                     }
                 }
-                "WF" (
-                    prepend payload = @../components/TRON2B_Legs/wheel_leg/payloads/Mount/torso.usda@
-                ) {
+                "WF" {
                     over "Ground" {
                         double3 xformOp:translate = (0, 0, -0.776890001)
                     }
-
                     def PhysicsFixedJoint "ParkedTorso"
                     {
                         rel physics:body1 = </tron2_assembly/Torso/Geometry/base_link>
@@ -132,17 +94,15 @@ def Xform "tron2_assembly" (
                 }
             }
         }
-        "Fixed_Base_DACH" ( prepend payload = @../components/TRON2_Fixed_Base/payloads/Mount/torso.usda@ ) {
+        "Fixed_Base_DACH" {
             over "Ground" {
                 double3 xformOp:translate = (0, 0, -1.22535)
             }
         }
-        "Mobile_Base_DAM" ( prepend payload = @../TRON2B_DAM/env/Mount/torso.usda@ )
-        {
+        "Mobile_Base_DAM" {
             over "Ground" {
                 double3 xformOp:translate = (0, 0, -0.025)
             }
-
             def PhysicsFixedJoint "ParkedChassis"
             {
                 rel physics:body1 = </tron2_assembly/Ranger_Air/Geometry/chassis_Link>
@@ -152,15 +112,11 @@ def Xform "tron2_assembly" (
         }
     }
 
-    # Reserved for the rear module of the centaur configuration.
-    variantSet "Rear" = {
-        "none" {}
-    }
-
     def PhysicsScene "PhysicsScene" (
         prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
     )
     {
+        uint physxScene:timeStepsPerSecond = 200
     }
 
     def Mesh "Ground" (
@@ -362,4 +318,3 @@ over "OmniverseKit_Top" (
     double3 xformOp:translate = (0, 0, 5)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 }
-

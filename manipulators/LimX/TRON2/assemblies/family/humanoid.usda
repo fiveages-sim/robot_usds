@@ -1,0 +1,122 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_family"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2_family"
+{
+    def Xform "Upper_Transition" (
+        prepend payload = @../../components/TRON2B_Humanoid_Upper/TRON2B_Humanoid_Upper.usda@
+    )
+    {
+        double3 xformOp:translate = (-0.00267, 0, 0.29115)
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Xform "Upper_Torso" (
+        prepend payload = @../../components/TRON2B_Torso/TRON2B_Torso.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0.5823)
+        quatd xformOp:orient = (0, 1, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        over "Physics"
+        {
+            over "root_joint" (active = false) {}
+        }
+        over "Geometry"
+        {
+            over "base_link" (
+                delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+            ) {}
+        }
+    }
+
+    def Scope "Physics"
+    {
+        def PhysicsFixedJoint "FrontToUpperTransition"
+        {
+            bool physics:excludeFromArticulation = false
+            rel physics:body0 = </tron2_family/Torso/Geometry/base_link>
+            rel physics:body1 = </tron2_family/Upper_Transition/Geometry/link>
+            point3f physics:localPos0 = (-0.00267, 0, 0.29115)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "TransitionToUpperTorso"
+        {
+            bool physics:excludeFromArticulation = false
+            rel physics:body0 = </tron2_family/Upper_Transition/Geometry/link>
+            rel physics:body1 = </tron2_family/Upper_Torso/Geometry/base_link>
+            point3f physics:localPos0 = (0.00267, 0, 0.29115)
+            quatf physics:localRot0 = (0, 1, 0, 0)
+        }
+    }
+
+    over "Head_V1"
+    {
+        double3 xformOp:translate = (0, 0, 0.33915)
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        over "Geometry"
+        {
+            over "base_link"
+            {
+                over "head_base_Link"
+                {
+                    over "AssemblerFixedJoint"
+                    {
+                        rel physics:body0 = </tron2_family/Upper_Torso/Geometry/base_link>
+                        point3f physics:localPos0 = (0.04656, -0.00009, -0.018)
+                        quatf physics:localRot0 = (0, 1, 0, 0)
+                    }
+                }
+            }
+        }
+    }
+
+    over "Arm_Right"
+    {
+        double3 xformOp:translate = (0, 0, 0.5823)
+        quatd xformOp:orient = (0, 1, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        over "Physics"
+        {
+            over "left_proximal_pitch_Joint"
+            {
+                rel physics:body0 = </tron2_family/Upper_Torso/Geometry/base_link>
+            }
+        }
+    }
+
+    over "Arm_Left"
+    {
+        double3 xformOp:translate = (0, 0, 0.5823)
+        quatd xformOp:orient = (0, 1, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        over "Physics"
+        {
+            over "right_proximal_pitch_Joint"
+            {
+                rel physics:body0 = </tron2_family/Upper_Torso/Geometry/base_link>
+            }
+        }
+    }
+
+    over "CollisionGroups"
+    {
+        over "NonDexHand"
+        {
+            prepend rel collection:colliders:includes = [</tron2_family/Upper_Transition>, </tron2_family/Upper_Torso>]
+        }
+    }
+}

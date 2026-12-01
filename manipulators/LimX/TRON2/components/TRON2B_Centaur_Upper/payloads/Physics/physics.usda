@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "centaur_upper"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    subLayers = [@./collisions.usda@]
+    upAxis = "Z"
+)
+
+over "centaur_upper"
+{
+    over "Geometry"
+    {
+        over "link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 2.25
+            point3f physics:centerOfMass = (-0.003528, 0, -0.002883)
+            float3 physics:diagonalInertia = (0.0139822319855, 0.0178846430129, 0.0180113260016)
+            quatf physics:principalAxes = (0.70679528314, 0.706855643495, 0.0199387264164, -0.0199492901889)
+        }
+    }
+}

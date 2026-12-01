@@ -1,0 +1,122 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_family"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tron2_family" (
+    prepend references = [
+        @../assembly/payloads/Physics/physx.usda@,
+        @../../components/TRON2B_Torso/payloads/Mount/robot_root.usda@,
+    ]
+    # Base takes precedence over the head and arm mounts when using the lift.
+    prepend variantSets = ["Base", "Upper", "Side", "Sensor"]
+    variants = {
+        string Side = "none"
+        string Upper = "none"
+        string Lower = "none"
+        string Base = "none"
+        string Sensor = "sensors"
+        string Rear = "none"
+    }
+)
+{
+    variantSet "Upper" = {
+        "none" ( prepend payload = @./direct_arms.usda@ ) {}
+        "head" (
+            prepend payload = [
+                @../../components/TRON2B_Head/payloads/Mount/torso.usda@,
+                @./direct_arms.usda@,
+            ]
+        ) {}
+    }
+
+    variantSet "Side" = {
+        "none" {
+            over "Arm_Left" (active = false) {}
+            over "Arm_Right" (active = false) {}
+        }
+        "dual_arms" {}
+    }
+
+    variantSet "Sensor" = {
+        "none" {
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = false ) {}
+                    }
+                }
+            }
+        }
+        "sensors" (
+            prepend payload = [
+                @../../components/TRON2B_Head/payloads/Mount/sensor.usda@,
+                @../../components/TRON2B_Torso/payloads/Mount/sensor.usda@,
+            ]
+        ) {
+            over "Upper_Torso" (
+                prepend references = @../../components/TRON2B_Torso/payloads/Mount/sensor.usda@</tron2b_dach/Torso>
+            ) {}
+            over "Rear"
+            {
+                over "Torso" (
+                    prepend references = @../../components/TRON2B_Torso/payloads/Mount/sensor.usda@</tron2b_dach/Torso>
+                ) {}
+            }
+            over "Ranger_Air" {
+                over "Geometry" {
+                    over "chassis_Link" {
+                        over "Sensors" ( active = true ) {}
+                    }
+                }
+            }
+        }
+    }
+
+    variantSet "Base" = {
+        # The torso accepts a base or a leg assembly at this interface.
+        "none" ( prepend variantSets = ["Upper", "Lower"] ) {
+            variantSet "Upper" = {
+                "humanoid" (
+                    prepend payload = [
+                        @./upper_default_pose.usda@,
+                        @./humanoid.usda@,
+                        @./upper_arms.usda@,
+                        @../../components/TRON2B_Head/payloads/Mount/torso.usda@,
+                    ]
+                ) {}
+                "centaur" (
+                    prepend payload = [
+                        @./centaur_default_pose.usda@,
+                        @./upper_default_pose.usda@,
+                        @./centaur.usda@,
+                        @./upper_arms.usda@,
+                        @../../components/TRON2B_Head/payloads/Mount/torso.usda@,
+                    ]
+                    prepend variantSets = "Rear"
+                ) {
+                    variantSet "Rear" = {
+                        "none" {}
+                        "centaur" ( prepend payload = @./centaur_rear.usda@ ) {}
+                    }
+                }
+            }
+
+            variantSet "Lower" = {
+                "none" {}
+                "SF" (
+                    prepend payload = @../../components/TRON2B_Legs/feet_leg/payloads/Mount/torso.usda@
+                ) {}
+                "WF" (
+                    prepend payload = @../../components/TRON2B_Legs/wheel_leg/payloads/Mount/torso.usda@
+                ) {}
+            }
+        }
+        "Fixed_Base_DACH" ( prepend payload = @../../components/TRON2_Fixed_Base/payloads/Mount/torso.usda@ ) {}
+        "Mobile_Base_DAM" ( prepend payload = @../../TRON2B_DAM/env/Mount/torso.usda@ )
+        {}
+    }
+}

@@ -1,0 +1,90 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_family"
+)
+
+# The upper torso is rolled 180 degrees. Swap the local arm sides at the mount
+# so the public prim names follow the robot forward axis.
+def Xform "tron2_family"
+{
+    def "Arm_Right" (
+        prepend payload = @../../components/TRON2B_Arm/TRON2B_Arm.usda@
+        variants = {
+            string Physics = "physx"
+            string EE = "none"
+            string Side = "left"
+            string Robot = "none"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        # xacro: proximal_pitch_Joint parent=base_link (revolute).
+        over "Geometry"
+        {
+            over "arm_base"
+            {
+                over "proximal_pitch_Link" (
+                    delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+                )
+                {
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            over "left_proximal_pitch_Joint"
+            {
+                rel physics:body0 = </tron2_family/Upper_Torso/Geometry/base_link>
+            }
+        }
+    }
+
+    def "Arm_Left" (
+        prepend payload = @../../components/TRON2B_Arm/TRON2B_Arm.usda@
+        variants = {
+            string Physics = "physx"
+            string EE = "none"
+            string Side = "right"
+            string Robot = "none"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Geometry"
+        {
+            over "arm_base"
+            {
+                over "proximal_pitch_Link" (
+                    delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+                )
+                {
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            over "right_proximal_pitch_Joint"
+            {
+                rel physics:body0 = </tron2_family/Upper_Torso/Geometry/base_link>
+            }
+        }
+    }
+
+    over "CollisionGroups"
+    {
+        over "NonDexHand"
+        {
+            prepend rel collection:colliders:includes = [</tron2_family/Arm_Right>, </tron2_family/Arm_Left>]
+        }
+    }
+}

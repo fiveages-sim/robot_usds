@@ -1,0 +1,65 @@
+#usda 1.0
+(
+    defaultPrim = "tron2_family"
+)
+
+over "tron2_family"
+{
+    over "Arm_Right"
+    {
+        over "Geometry"
+        {
+            over "arm_base"
+            {
+                over "proximal_pitch_Link"
+                {
+                    over "proximal_roll_Link"
+                    {
+                        matrix4d xformOp:transform:upperPose = ( (1, 0, 0, 0), (0, -0.9420574527872967, 0.33545156975025514, 0), (0, -0.33545156975025514, -0.9420574527872967, 0), (-0.0352, 0.07260999669661054, -0.006349999275923605, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform:upperPose"]
+                    }
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            over "left_proximal_roll_Joint" (
+                prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+            )
+            {
+                float drive:angular:physics:targetPosition = 160.4
+                float state:angular:physics:position = 160.4
+            }
+        }
+    }
+
+    over "Arm_Left"
+    {
+        over "Geometry"
+        {
+            over "arm_base"
+            {
+                over "proximal_pitch_Link"
+                {
+                    over "proximal_roll_Link"
+                    {
+                        matrix4d xformOp:transform:upperPose = ( (1, 0, 0, 0), (0, -0.9420574527872967, -0.33545156975025514, 0), (0, 0.33545156975025514, -0.9420574527872967, 0), (-0.0352, -0.07260999669661054, -0.006349999275923605, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform:upperPose"]
+                    }
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            over "right_proximal_roll_Joint" (
+                prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+            )
+            {
+                float drive:angular:physics:targetPosition = -160.4
+                float state:angular:physics:position = -160.4
+            }
+        }
+    }
+}
