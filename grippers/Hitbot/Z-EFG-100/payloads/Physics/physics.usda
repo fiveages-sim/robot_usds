@@ -1,0 +1,271 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (2.2960730078255747, 2.296073007825575, 2.2960730723635283)
+                double3 target = (-3.978038476404322e-8, -3.978038343177559e-8, 7.956076952808644e-8)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Z_EFG_100.usd"
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Z_EFG_100"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Z_EFG_100"
+{
+    over "gripper_base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0828, 0.03604, -0.00007000001)
+        float3 physics:diagonalInertia = (0.000013981154, 0.0071821376, 0.0071736807)
+        float physics:mass = 0.878
+        quatf physics:principalAxes = (0.92161536, -0.33030373, 0.06849905, -0.19191797)
+        rel physics:simulationOwner
+    }
+
+    over "gripper_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.01927, -0.00066, -0.00024)
+        float3 physics:diagonalInertia = (0.0000025245697, 0.000029288125, 0.000027947306)
+        float physics:mass = 0.0312
+        quatf physics:principalAxes = (0.9997201, 0.022563059, 0.00041282456, -0.007110662)
+        rel physics:simulationOwner
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "gripper_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 5
+            float drive:angular:physics:maxForce = 15
+            float drive:angular:physics:stiffness = 50
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0008553558
+            point3f physics:localPos0 = (0.12183, -0.02, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.38268346, -1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 42.971832
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "gripper_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0018885345
+            point3f physics:localPos0 = (0.1368, -0.01, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.38268346, -1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -8.594367
+            float physics:upperLimit = 51.5662
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "gripper_joint3" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link3>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00020856813
+            point3f physics:localPos0 = (0.065, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, 0.38268346, 0.9238795, 0)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "gripper_joint4" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link4>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0008409805
+            point3f physics:localPos0 = (0.12183337, 0.02, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.38268346, 1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "gripper_joint5" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link5>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0018401542
+            point3f physics:localPos0 = (0.1368, 0.01, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.38268346, 1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "gripper_joint6" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Z_EFG_100/gripper_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </Z_EFG_100/gripper_link6>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00020761628
+            point3f physics:localPos0 = (0.065, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -0.38268346, 0.9238795, 0)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -8.594367
+            float physics:upperLimit = 51.5662
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "gripper_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.02767, -0, -0)
+        float3 physics:diagonalInertia = (0.00000125, 0.00002284, 0.00002175)
+        float physics:mass = 0.0168
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+    }
+
+    over "gripper_link3" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.01032, -0.00034, 0)
+        float3 physics:diagonalInertia = (0.0000012076074, 0.0000117423915, 0.00001176)
+        float physics:mass = 0.026
+        quatf physics:principalAxes = (0.995653, 0, 0, -0.09314053)
+        rel physics:simulationOwner
+    }
+
+    over "gripper_link4" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.01927, 0.00066, 0.00024)
+        float3 physics:diagonalInertia = (0.00000252457, 0.00002928859, 0.000027946839)
+        float physics:mass = 0.0312
+        quatf physics:principalAxes = (0.99967647, 0.024418125, 0.00039823627, -0.007111277)
+        rel physics:simulationOwner
+    }
+
+    over "gripper_link5" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.02767, -0, -0)
+        float3 physics:diagonalInertia = (0.00000125, 0.00002284, 0.00002175)
+        float physics:mass = 0.0168
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+    }
+
+    over "gripper_link6" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.01032, 0.00034, -0)
+        float3 physics:diagonalInertia = (0.0000012076074, 0.0000117423915, 0.00001176)
+        float physics:mass = 0.026
+        quatf physics:principalAxes = (0.995653, 0, 0, 0.09314053)
+        rel physics:simulationOwner
+    }
+
+    over "VisualMaterials"
+    {
+        over "gripper_material" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+    }
+
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        rel physics:body1 = </Z_EFG_100/gripper_base>
+    }
+}
+

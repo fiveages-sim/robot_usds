@@ -1,0 +1,276 @@
+#usda 1.0
+(
+    defaultPrim = "Z_EFG_100"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Z_EFG_100"
+{
+    rel isaac:physics:robotJoints = [
+        </Z_EFG_100/root_joint>,
+        </Z_EFG_100/joints/right_gripper_joint>,
+        </Z_EFG_100/joints/right_gripper_joint2>,
+        </Z_EFG_100/joints/right_gripper_joint3>,
+        </Z_EFG_100/joints/right_gripper_joint4>,
+        </Z_EFG_100/joints/right_gripper_joint5>,
+        </Z_EFG_100/joints/right_gripper_joint6>,
+    ]
+
+    over "joints"
+    {
+        over "gripper_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "gripper_joint2" (
+            active = false
+        )
+        {
+        }
+
+        over "gripper_joint3" (
+            active = false
+        )
+        {
+        }
+
+        over "gripper_joint4" (
+            active = false
+        )
+        {
+        }
+
+        over "gripper_joint5" (
+            active = false
+        )
+        {
+        }
+
+        over "gripper_joint6" (
+            active = false
+        )
+        {
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular", "PhysxJointAPI"]
+        )
+        {
+            float drive:angular:physics:damping = 5
+            float drive:angular:physics:maxForce = 15
+            float drive:angular:physics:stiffness = 50
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -15
+            uniform double mjc:actuatorfrcrange:max = 15
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_base>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0008553558
+            point3f physics:localPos0 = (0.12183, -0.02, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.38268346, -1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 42.971832
+            float physxJoint:maxJointVelocity = 171.88733
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint2" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysxMimicJointAPI:rotZ", "NewtonMimicAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            bool newton:mimicEnabled = 1
+            float newton:mimicCoef0 = 0
+            float newton:mimicCoef1 = 1
+            rel newton:mimicJoint = </Z_EFG_100/joints/right_gripper_joint>
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_base>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0018885345
+            point3f physics:localPos0 = (0.1368, -0.01, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.38268346, -1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -8.594367
+            float physics:upperLimit = 51.5662
+            float physxMimicJoint:rotZ:dampingRatio = 0
+            float physxMimicJoint:rotZ:gearing = -1
+            float physxMimicJoint:rotZ:naturalFrequency = 0
+            float physxMimicJoint:rotZ:offset = 0
+            rel physxMimicJoint:rotZ:referenceJoint = </Z_EFG_100/joints/right_gripper_joint>
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint3" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysxMimicJointAPI:rotZ", "NewtonMimicAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            bool newton:mimicEnabled = 1
+            float newton:mimicCoef0 = 0
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </Z_EFG_100/joints/right_gripper_joint>
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_link2>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link3>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00020856813
+            point3f physics:localPos0 = (0.065, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, 0.38268346, 0.9238795, 0)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float physxMimicJoint:rotZ:dampingRatio = 0
+            float physxMimicJoint:rotZ:gearing = 1
+            float physxMimicJoint:rotZ:naturalFrequency = 0
+            float physxMimicJoint:rotZ:offset = 0
+            rel physxMimicJoint:rotZ:referenceJoint = </Z_EFG_100/joints/right_gripper_joint>
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint4" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysxMimicJointAPI:rotZ", "NewtonMimicAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            bool newton:mimicEnabled = 1
+            float newton:mimicCoef0 = 0
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </Z_EFG_100/joints/right_gripper_joint>
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_base>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link4>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0008409805
+            point3f physics:localPos0 = (0.12183337, 0.02, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.38268346, 1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float physxMimicJoint:rotZ:dampingRatio = 0
+            float physxMimicJoint:rotZ:gearing = 1
+            float physxMimicJoint:rotZ:naturalFrequency = 0
+            float physxMimicJoint:rotZ:offset = 0
+            rel physxMimicJoint:rotZ:referenceJoint = </Z_EFG_100/joints/right_gripper_joint>
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint5" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysxMimicJointAPI:rotZ", "NewtonMimicAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            bool newton:mimicEnabled = 1
+            float newton:mimicCoef0 = 0
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </Z_EFG_100/joints/right_gripper_joint>
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_base>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link5>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0018401542
+            point3f physics:localPos0 = (0.1368, 0.01, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.38268346, 1.6727626e-8, -4.0384055e-8, 0.9238795)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -51.5662
+            float physics:upperLimit = 8.594367
+            float physxMimicJoint:rotZ:dampingRatio = 0
+            float physxMimicJoint:rotZ:gearing = 1
+            float physxMimicJoint:rotZ:naturalFrequency = 0
+            float physxMimicJoint:rotZ:offset = 0
+            rel physxMimicJoint:rotZ:referenceJoint = </Z_EFG_100/joints/right_gripper_joint>
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_gripper_joint6" (
+            prepend apiSchemas = ["MjcJointAPI", "PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysxMimicJointAPI:rotZ", "NewtonMimicAPI"]
+        )
+        {
+            uniform double mjc:armature = 0.001
+            uniform double mjc:damping = 0.01
+            bool newton:mimicEnabled = 1
+            float newton:mimicCoef0 = 0
+            float newton:mimicCoef1 = 1
+            rel newton:mimicJoint = </Z_EFG_100/joints/right_gripper_joint>
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Z_EFG_100/gripper_link5>
+            prepend rel physics:body1 = </Z_EFG_100/gripper_link6>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00020761628
+            point3f physics:localPos0 = (0.065, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -0.38268346, 0.9238795, 0)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = -8.594367
+            float physics:upperLimit = 51.5662
+            float physxMimicJoint:rotZ:dampingRatio = 0
+            float physxMimicJoint:rotZ:gearing = -1
+            float physxMimicJoint:rotZ:naturalFrequency = 0
+            float physxMimicJoint:rotZ:offset = 0
+            rel physxMimicJoint:rotZ:referenceJoint = </Z_EFG_100/joints/right_gripper_joint>
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+    }
+
+    over "actuators"
+    {
+        over "gripper_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "left_gripper_joint" (
+            active = false
+        )
+        {
+        }
+
+        def MjcActuator "right_gripper_joint"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [50, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -50, -5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -15
+            uniform double mjc:forceRange:max = 15
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = 0
+            uniform double mjc:ctrlRange:max = 42.971832
+            rel mjc:target = </Z_EFG_100/joints/right_gripper_joint>
+        }
+    }
+}
