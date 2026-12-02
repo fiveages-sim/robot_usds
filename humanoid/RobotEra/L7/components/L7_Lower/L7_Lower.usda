@@ -31,105 +31,6 @@
     upAxis = "Z"
 )
 
-def Xform "L7_Lower" (
-    prepend references = @./payloads/base.usda@
-    variants = {
-        string Physics = "physx"
-    }
-    prepend variantSets = "Physics"
-)
-{
-    over "joints"
-    {
-        over "left_hip_roll_joint"
-        {
-            float drive:angular:physics:damping = 8
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "left_hip_yaw_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "left_hip_pitch_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "left_ankle_pitch_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "left_knee_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "left_ankle_roll_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_hip_roll_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_hip_yaw_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_hip_pitch_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_knee_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_ankle_pitch_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-
-        over "right_ankle_roll_joint"
-        {
-            float drive:angular:physics:damping = 800
-            float drive:angular:physics:stiffness = 8000
-        }
-    }
-    variantSet "Physics" = {
-        "none" {
-
-        }
-        "physics" (
-            prepend payload = @./payloads/Physics/physics.usda@
-        ) {
-
-        }
-        "physx" (
-            prepend payload = @./payloads/Physics/physx.usda@
-        ) {
-
-        }
-    }
-}
-
 def "Render" (
     hide_in_stage_window = true
     no_delete = true
@@ -313,5 +214,32 @@ def PhysicsScene "PhysicsScene" (
     prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
 )
 {
+}
+
+def Xform "L7_Lower" (
+    prepend references = @./payloads/base.usda@
+    variants = {
+        string Physics = "physx"
+    }
+    variantSets = "Physics"
+)
+{
+    variantSet "Physics" = {
+        "none" (
+            prepend payload = @./payloads/Physics/none.usda@
+        ) {
+
+        }
+        "physics" (
+            prepend payload = @./payloads/Physics/physics.usda@
+        ) {
+
+        }
+        "physx" (
+            prepend payload = @./payloads/Physics/physx.usda@
+        ) {
+
+        }
+    }
 }
 

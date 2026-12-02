@@ -23,6 +23,8 @@ over "robotera_l7" (
         </robotera_l7/joints/left_elbow_yaw_joint>,
         </robotera_l7/joints/left_wrist_pitch_joint>,
         </robotera_l7/joints/left_wrist_roll_joint>,
+        </robotera_l7/joints/neck_yaw_joint>,
+        </robotera_l7/joints/neck_pitch_joint>,
         </robotera_l7/joints/right_shoulder_pitch_joint>,
         </robotera_l7/joints/right_shoulder_roll_joint>,
         </robotera_l7/joints/right_arm_yaw_joint>,
@@ -43,6 +45,8 @@ over "robotera_l7" (
         </robotera_l7/left_elbow_yaw_link>,
         </robotera_l7/left_wrist_pitch_link>,
         </robotera_l7/left_wrist_roll_link>,
+        </robotera_l7/neck_yaw_link>,
+        </robotera_l7/neck_pitch_link>,
         </robotera_l7/right_shoulder_pitch_link>,
         </robotera_l7/right_shoulder_roll_link>,
         </robotera_l7/right_arm_yaw_link>,
@@ -50,8 +54,17 @@ over "robotera_l7" (
         </robotera_l7/right_elbow_yaw_link>,
         </robotera_l7/right_wrist_pitch_link>,
         </robotera_l7/right_wrist_roll_link>,
-        </robotera_l7/left_wrist_roll_link/left_hand_flange_link>,
-        </robotera_l7/right_wrist_roll_link/right_hand_flange_link>,
+        </robotera_l7/base/base>,
+        </robotera_l7/base/pelvis>,
+        </robotera_l7/waist_yaw_link/collisions>,
+        </robotera_l7/waist_roll_link/collisions>,
+        </robotera_l7/left_arm_yaw_link/collisions>,
+        </robotera_l7/left_wrist_pitch_link/collisions>,
+        </robotera_l7/neck_yaw_link/collisions>,
+        </robotera_l7/neck_pitch_link/lidar_link>,
+        </robotera_l7/neck_pitch_link/mic_link>,
+        </robotera_l7/right_arm_yaw_link/collisions>,
+        </robotera_l7/right_wrist_pitch_link/collisions>,
     ]
 
     over "base" (
@@ -59,13 +72,18 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
-    }
 
-    over "waist_yaw_link" (
-        prepend apiSchemas = ["IsaacLinkAPI"]
-    )
-    {
-        string isaac:nameOverride
+        over "base" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
+
+        over "pelvis" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "joints"
@@ -220,6 +238,36 @@ over "robotera_l7" (
             int isaac:physics:Tr_Z:DofOffset
         }
 
+        over "neck_yaw_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            float[] isaac:physics:AccelerationLimit
+            int isaac:physics:index
+            float[] isaac:physics:JerkLimit
+            int isaac:physics:Rot_X:DofOffset
+            int isaac:physics:Rot_Y:DofOffset
+            int isaac:physics:Rot_Z:DofOffset
+            int isaac:physics:Tr_X:DofOffset
+            int isaac:physics:Tr_Y:DofOffset
+            int isaac:physics:Tr_Z:DofOffset
+        }
+
+        over "neck_pitch_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            float[] isaac:physics:AccelerationLimit
+            int isaac:physics:index
+            float[] isaac:physics:JerkLimit
+            int isaac:physics:Rot_X:DofOffset
+            int isaac:physics:Rot_Y:DofOffset
+            int isaac:physics:Rot_Z:DofOffset
+            int isaac:physics:Tr_X:DofOffset
+            int isaac:physics:Tr_Y:DofOffset
+            int isaac:physics:Tr_Z:DofOffset
+        }
+
         over "right_shoulder_pitch_joint" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
@@ -326,11 +374,30 @@ over "robotera_l7" (
         }
     }
 
+    over "waist_yaw_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
+    }
+
     over "waist_roll_link" (
         prepend apiSchemas = ["IsaacLinkAPI"]
     )
     {
         string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "torso_link" (
@@ -359,6 +426,12 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "left_elbow_pitch_link" (
@@ -380,6 +453,12 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "left_wrist_roll_link" (
@@ -387,8 +466,34 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
+    }
 
-        over "left_hand_flange_link" (
+    over "neck_yaw_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
+    }
+
+    over "neck_pitch_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+
+        over "lidar_link" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
+
+        over "mic_link" (
             prepend apiSchemas = ["IsaacSiteAPI"]
         )
         {
@@ -414,6 +519,12 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "right_elbow_pitch_link" (
@@ -435,6 +546,12 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
+
+        over "collisions" (
+            prepend apiSchemas = ["IsaacSiteAPI"]
+        )
+        {
+        }
     }
 
     over "right_wrist_roll_link" (
@@ -442,12 +559,6 @@ over "robotera_l7" (
     )
     {
         string isaac:nameOverride
-
-        over "right_hand_flange_link" (
-            prepend apiSchemas = ["IsaacSiteAPI"]
-        )
-        {
-        }
     }
 
     over "root_joint" (

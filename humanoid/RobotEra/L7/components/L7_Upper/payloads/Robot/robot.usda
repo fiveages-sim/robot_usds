@@ -22,6 +22,8 @@ def Xform "robotera_l7" (
         </robotera_l7/joints/left_elbow_yaw_joint>,
         </robotera_l7/joints/left_wrist_pitch_joint>,
         </robotera_l7/joints/left_wrist_roll_joint>,
+        </robotera_l7/joints/neck_yaw_joint>,
+        </robotera_l7/joints/neck_pitch_joint>,
         </robotera_l7/joints/right_shoulder_pitch_joint>,
         </robotera_l7/joints/right_shoulder_roll_joint>,
         </robotera_l7/joints/right_arm_yaw_joint>,
@@ -42,6 +44,8 @@ def Xform "robotera_l7" (
         </robotera_l7/left_elbow_yaw_link>,
         </robotera_l7/left_wrist_pitch_link>,
         </robotera_l7/left_wrist_roll_link>,
+        </robotera_l7/neck_yaw_link>,
+        </robotera_l7/neck_pitch_link>,
         </robotera_l7/right_shoulder_pitch_link>,
         </robotera_l7/right_shoulder_roll_link>,
         </robotera_l7/right_arm_yaw_link>,
@@ -52,13 +56,6 @@ def Xform "robotera_l7" (
     ]
 
     over "base" (
-        prepend apiSchemas = ["IsaacLinkAPI"]
-    )
-    {
-        string isaac:nameOverride
-    }
-
-    over "waist_yaw_link" (
         prepend apiSchemas = ["IsaacLinkAPI"]
     )
     {
@@ -227,6 +224,38 @@ def Xform "robotera_l7" (
             int isaac:physics:Tr_Z:DofOffset
         }
 
+        over "neck_yaw_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            string isaac:nameOverride
+            float[] isaac:physics:AccelerationLimit
+            int isaac:physics:index
+            float[] isaac:physics:JerkLimit
+            int isaac:physics:Rot_X:DofOffset
+            int isaac:physics:Rot_Y:DofOffset
+            int isaac:physics:Rot_Z:DofOffset
+            int isaac:physics:Tr_X:DofOffset
+            int isaac:physics:Tr_Y:DofOffset
+            int isaac:physics:Tr_Z:DofOffset
+        }
+
+        over "neck_pitch_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+            string isaac:nameOverride
+            float[] isaac:physics:AccelerationLimit
+            int isaac:physics:index
+            float[] isaac:physics:JerkLimit
+            int isaac:physics:Rot_X:DofOffset
+            int isaac:physics:Rot_Y:DofOffset
+            int isaac:physics:Rot_Z:DofOffset
+            int isaac:physics:Tr_X:DofOffset
+            int isaac:physics:Tr_Y:DofOffset
+            int isaac:physics:Tr_Z:DofOffset
+        }
+
         over "right_shoulder_pitch_joint" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
@@ -340,6 +369,13 @@ def Xform "robotera_l7" (
         }
     }
 
+    over "waist_yaw_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+    }
+
     over "waist_roll_link" (
         prepend apiSchemas = ["IsaacLinkAPI"]
     )
@@ -397,6 +433,20 @@ def Xform "robotera_l7" (
     }
 
     over "left_wrist_roll_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+    }
+
+    over "neck_yaw_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        string isaac:nameOverride
+    }
+
+    over "neck_pitch_link" (
         prepend apiSchemas = ["IsaacLinkAPI"]
     )
     {

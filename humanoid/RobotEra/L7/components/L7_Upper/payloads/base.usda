@@ -1,11 +1,10 @@
 #usda 1.0
 (
     defaultPrim = "robotera_l7"
-    doc = """Generated from Composed Stage of root layer /home/fiveages/FaSim-Isaac/robots/humanoid/RobotEra/L7/.asset-transformer-ioaaohst/payloads/base.usd
+    doc = """Generated from Composed Stage of root layer /home/fiveages/workspace/l7_isaac_ws/12.1-nohand/.asset-transformer-o06cbdq4/payloads/base.usd
 """
     metersPerUnit = 1
     subLayers = [
-        @./visual_sync.usda@,
         @./robot.usda@
     ]
     upAxis = "Z"
@@ -25,35 +24,35 @@ def Xform "robotera_l7"
         double3 xformOp:translate = (0, 0, 0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-        def Xform "pelvis"
+        def Xform "base"
         {
             quatd xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (0, 0, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
 
-            def Xform "base_link"
+        def Xform "pelvis"
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.047240000218153, 0, 0.07069999724626541)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "waist_flange_link"
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.047240000218153, 0, 0.03669999912381172)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "waist_base_link"
             {
                 quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.047240000218153, 0, -0.07069999724626541)
+                double3 xformOp:translate = (0, 0, 0)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Xform "waist_flange_link"
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (-0.047240000218153, 0, 0.03669999912381172)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                    def Xform "waist_base_link"
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-                }
             }
         }
 
@@ -61,25 +60,19 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "mesh_0"
+            def Xform "base_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh>
+            )
             {
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Cube "box"
-                {
-                    float3[] extent = [(-0.0005, -0.0005, -0.0005), (0.0005, 0.0005, 0.0005)]
-                    double size = 1
-                }
+                token visibility = "inherited"
             }
 
             def Xform "mesh_1"
             {
                 quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (0.009999999776482582, 0.009999999776482582, 0.009999999776482582)
-                double3 xformOp:translate = (0, 0, 0)
+                double3 xformOp:translate = (-0.047240000218153, 0, 0.07069999724626541)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
                 def Cube "box"
@@ -89,105 +82,16 @@ def Xform "robotera_l7"
                 }
             }
 
-            def Xform "base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.04724000022, 0, -0.07069999725)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "waist_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.03399999812)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
             def Xform "waist_base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_2>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.03399999812)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "base_link" (
                 instanceable = true
                 prepend references = @./instances.usda@</Instances/mesh_1>
             )
             {
-                uniform token purpose = "guide"
                 token visibility = "inherited"
                 quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.04724000022, 0, -0.07069999725)
+                double3 xformOp:translate = (-0.04724000022, 0, 0.03669999912)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "waist_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.03399999812)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "waist_base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_2_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.03399999812)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "waist_yaw_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, 7.450580596923828e-9)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "waist_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_3>
-            )
-            {
-                token visibility = "inherited"
             }
         }
 
@@ -195,13 +99,59 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "waist_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_3_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
+                quatd xformOp:orient = (0.7073882222175598, 0, 0.7068251967430115, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.1417669951915741, 0.11500000208616257, -0.009300000965595245)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.06, -0.06, -0.03325), (0.06, 0.06, 0.03325)]
+                    double height = 0.06650000065565109
+                    double radius = 0.05999999865889549
+                }
+            }
+
+            def Xform "mesh_1"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (0.7073882222175598, 0, 0.7068251967430115, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.1417669951915741, -0.11500000208616257, -0.009300000965595245)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.06, -0.06, -0.03325), (0.06, 0.06, 0.03325)]
+                    double height = 0.06650000065565109
+                    double radius = 0.05999999865889549
+                }
+            }
+
+            def Xform "mesh_2"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.009999999776482582, 0.27000001072883606, 0.05999999865889549)
+                double3 xformOp:translate = (0.013668999075889587, 0, 0.004638999700546265)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.005, -0.135, -0.03), (0.005, 0.135, 0.03)]
+                    double size = 1
+                }
             }
         }
     }
@@ -210,11 +160,36 @@ def Xform "robotera_l7"
     {
     }
 
+    def Xform "waist_yaw_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, 0, 0.07070000469684601)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "waist_yaw_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_8>
+            )
+            {
+                token visibility = "inherited"
+            }
+        }
+
+        def Xform "collisions"
+        {
+        }
+    }
+
     def Xform "waist_roll_link"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, 7.450580596923828e-9)
+        double3 xformOp:translate = (-0.047240000218153, 0, 0.07070000469684601)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -223,25 +198,15 @@ def Xform "robotera_l7"
         {
             def Xform "waist_roll_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_4>
+                prepend references = @./instances.usda@</Instances/mesh_9>
             )
             {
                 token visibility = "inherited"
             }
         }
 
-        def Xform "collisions" (
-            instanceable = false
-        )
+        def Xform "collisions"
         {
-            def Xform "waist_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_4_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-            }
         }
     }
 
@@ -249,7 +214,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, 7.450580596923828e-9)
+        double3 xformOp:translate = (-0.047240000218153, 0, 0.07070000469684601)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "waist_pitch_link"
@@ -344,51 +309,27 @@ def Xform "robotera_l7"
 
             def Xform "waist_pitch_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_5>
+                prepend references = @./instances.usda@</Instances/mesh_10>
             )
             {
                 token visibility = "inherited"
-            }
-
-            def Xform "torso_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.09499999881)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
 
             def Xform "torso_base_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_6>
+                prepend references = @./instances.usda@</Instances/mesh_11>
             )
             {
                 token visibility = "inherited"
                 quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0.09499999881)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0.1120000035, 0.3379999995)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
 
             def Xform "arm_base_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_7>
+                prepend references = @./instances.usda@</Instances/mesh_12>
             )
             {
                 token visibility = "inherited"
@@ -398,45 +339,21 @@ def Xform "robotera_l7"
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
 
-            def Xform "neck_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.3980000019)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
             def Xform "neck_base_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_8>
+                prepend references = @./instances.usda@</Instances/mesh_13>
             )
             {
                 token visibility = "inherited"
                 quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0.3980000019)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_flange_link_0" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, -0.1120000035, 0.3379999995)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
 
             def Xform "arm_base_link_0" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_7>
+                prepend references = @./instances.usda@</Instances/mesh_12>
             )
             {
                 token visibility = "inherited"
@@ -451,117 +368,21 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "waist_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_5_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
-            }
-
-            def Xform "torso_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.09499999881)
+                double3 xformOp:scale = (0.2199999988079071, 0.23000000417232513, 0.39000001549720764)
+                double3 xformOp:translate = (0.004368059802800417, 0.0003931600076612085, 0.19778528809547424)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
 
-            def Xform "torso_base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_6_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.09499999881)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0.1120000035, 0.3379999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_7_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0.1120000035, 0.3379999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "neck_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.3980000019)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "neck_base_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_8_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0.3980000019)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_flange_link_0" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, -0.1120000035, 0.3379999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "arm_base_link_0" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_7_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, -0.1120000035, 0.3379999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.11, -0.115, -0.19500001), (0.11, 0.115, 0.19500001)]
+                    double size = 1
+                }
             }
         }
     }
@@ -570,7 +391,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.1120000034570694, 0.33799999952316284)
+        double3 xformOp:translate = (-0.047240000218153, 0.1120000034570694, 0.40869998931884766)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -579,7 +400,7 @@ def Xform "robotera_l7"
         {
             def Xform "shoulder_pitch_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_11>
+                prepend references = @./instances.usda@</Instances/mesh_14>
             )
             {
                 token visibility = "inherited"
@@ -590,13 +411,21 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "shoulder_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_11_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.09000000357627869, 0.11999999731779099, 0.09000000357627869)
+                double3 xformOp:translate = (0, 0.10999999940395355, -0.007000000216066837)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.045, -0.06, -0.045), (0.045, 0.06, 0.045)]
+                    double size = 1
+                }
             }
         }
     }
@@ -605,7 +434,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.24500000476837158, 0.32199999690055847)
+        double3 xformOp:translate = (-0.047240000218153, 0.24500000476837158, 0.3926999866962433)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -614,7 +443,7 @@ def Xform "robotera_l7"
         {
             def Xform "shoulder_roll_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_12>
+                prepend references = @./instances.usda@</Instances/mesh_15>
             )
             {
                 token visibility = "inherited"
@@ -625,13 +454,23 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "shoulder_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_12_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, -0.12999999523162842)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.045, -0.045, -0.065), (0.045, 0.045, 0.065)]
+                    double height = 0.12999999523162842
+                    double radius = 0.04500000178813934
+                }
             }
         }
     }
@@ -640,7 +479,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.24500000476837158, 0.32199999690055847)
+        double3 xformOp:translate = (-0.047240000218153, 0.24500000476837158, 0.3926999866962433)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -649,25 +488,15 @@ def Xform "robotera_l7"
         {
             def Xform "arm_yaw_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_13>
+                prepend references = @./instances.usda@</Instances/mesh_16>
             )
             {
                 token visibility = "inherited"
             }
         }
 
-        def Xform "collisions" (
-            instanceable = false
-        )
+        def Xform "collisions"
         {
-            def Xform "arm_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_13_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-            }
         }
     }
 
@@ -675,7 +504,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0.01600000075995922, 0.24500000476837158, 0.02799999713897705)
+        double3 xformOp:translate = (-0.03123999945819378, 0.24500000476837158, 0.09869998693466187)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -684,7 +513,7 @@ def Xform "robotera_l7"
         {
             def Xform "elbow_pitch_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_14>
+                prepend references = @./instances.usda@</Instances/mesh_17>
             )
             {
                 token visibility = "inherited"
@@ -695,13 +524,21 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "elbow_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_14_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.09000000357627869, 0.07000000029802322, 0.12999999523162842)
+                double3 xformOp:translate = (-0.004999999888241291, 0, -0.03200000151991844)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.045, -0.035, -0.065), (0.045, 0.035, 0.065)]
+                    double size = 1
+                }
             }
         }
     }
@@ -710,7 +547,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.24500000476837158, -0.210999995470047)
+        double3 xformOp:translate = (-0.047240000218153, 0.24500000476837158, -0.14030000567436218)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -719,7 +556,7 @@ def Xform "robotera_l7"
         {
             def Xform "elbow_yaw_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_15>
+                prepend references = @./instances.usda@</Instances/mesh_18>
             )
             {
                 token visibility = "inherited"
@@ -730,13 +567,21 @@ def Xform "robotera_l7"
             instanceable = false
         )
         {
-            def Xform "elbow_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_15_1>
-            )
+            def Xform "mesh_0"
             {
                 uniform token purpose = "guide"
-                token visibility = "inherited"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.07000000029802322, 0.07000000029802322, 0.14000000059604645)
+                double3 xformOp:translate = (0, 0, 0.04800001159310341)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.035, -0.035, -0.07), (0.035, 0.035, 0.07)]
+                    double size = 1
+                }
             }
         }
     }
@@ -745,7 +590,7 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.24500000476837158, -0.210999995470047)
+        double3 xformOp:translate = (-0.047240000218153, 0.24500000476837158, -0.14030000567436218)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -754,25 +599,15 @@ def Xform "robotera_l7"
         {
             def Xform "wrist_pitch_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_16>
+                prepend references = @./instances.usda@</Instances/mesh_19>
             )
             {
                 token visibility = "inherited"
             }
         }
 
-        def Xform "collisions" (
-            instanceable = false
-        )
+        def Xform "collisions"
         {
-            def Xform "wrist_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_16_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-            }
         }
     }
 
@@ -780,12 +615,12 @@ def Xform "robotera_l7"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0.24500000476837158, -0.210999995470047)
+        double3 xformOp:translate = (-0.047240000218153, 0.24500000476837158, -0.14030000567436218)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-        def Xform "left_hand_flange_link"
+        def Xform "left_tcp"
         {
-            quatd xformOp:orient = (7.549790126404332e-8, 1, 0, 0)
+            quatd xformOp:orient = (-3.0908619663705394e-8, 0.7071067690849304, 0.7071067690849304, -3.0908619663705394e-8)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (0, 0, -0.050999999046325684)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
@@ -797,548 +632,75 @@ def Xform "robotera_l7"
         {
             def Xform "wrist_roll_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_17>
+                prepend references = @./instances.usda@</Instances/mesh_20>
             )
             {
                 token visibility = "inherited"
             }
+        }
 
-            def Xform "hand_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
             {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 1, 0, 0)
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.05099999905)
+                double3 xformOp:translate = (0, 0, -0.049890000373125076)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.025, -0.025, -0.0075), (0.025, 0.025, 0.0075)]
+                    double height = 0.014999999664723873
+                    double radius = 0.02500000037252903
+                }
             }
         }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "wrist_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_17_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-            }
-
-            def Xform "hand_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 1, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.05099999905)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_shoulder_pitch_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.1120000034570694, 0.33799999952316284)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "shoulder_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_11>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "shoulder_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_11_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_shoulder_roll_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.24500000476837158, 0.32199999690055847)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "shoulder_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_12>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "shoulder_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_12_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_arm_yaw_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.24500000476837158, 0.32199999690055847)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "arm_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_13>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "arm_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_13_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_elbow_pitch_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0.01600000075995922, -0.24500000476837158, 0.02799999713897705)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "elbow_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_14>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "elbow_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_14_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_elbow_yaw_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.24500000476837158, -0.210999995470047)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "elbow_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_15>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "elbow_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_15_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_wrist_pitch_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.24500000476837158, -0.210999995470047)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "wrist_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_16>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "wrist_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_16_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Xform "right_wrist_roll_link"
-    {
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, -0.24500000476837158, -0.210999995470047)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-        def Xform "right_hand_flange_link"
-        {
-            quatd xformOp:orient = (7.549790126404332e-8, 1, 0, 0)
-            double3 xformOp:scale = (1, 1, 1)
-            double3 xformOp:translate = (0, 0, -0.050999999046325684)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-        }
-
-        def Xform "visuals" (
-            instanceable = false
-        )
-        {
-            def Xform "wrist_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_17>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "hand_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 1, 0)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.05099999905)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions" (
-            instanceable = false
-        )
-        {
-            def Xform "wrist_roll_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_17_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 0, 1)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "hand_flange_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0, 0, 1, 0)
-                double3 xformOp:scale = (-1, 1, 1)
-                double3 xformOp:translate = (0, 0, -0.05099999905)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-    }
-
-    def Scope "Looks"
-    {
-    }
-
-    def Scope "VisualMaterials"
-    {
     }
 
     def Xform "neck_yaw_link"
     {
-        double3 xformOp:translate = (0, 0, 0.3980000019)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, 0, 0.46869999170303345)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-        def Xform "visuals"
+        def Xform "visuals" (
+            instanceable = false
+        )
         {
             def Xform "neck_yaw_link" (
                 instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_9>
+                prepend references = @./instances.usda@</Instances/mesh_21>
             )
             {
                 token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
         }
 
         def Xform "collisions"
         {
-            def Xform "neck_yaw_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_9_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
         }
     }
 
     def Xform "neck_pitch_link"
     {
-        double3 xformOp:translate = (0.03999999911, 0, 0.488499999)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-
-        def Xform "visuals"
-        {
-            def Xform "neck_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_10>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "lidar_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_3>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.014255000279999996, 0, 0.10675001150000002)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "mic_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_1>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.014255000279999996, 0, 0.18884003170000002)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "stereo_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_3>
-            )
-            {
-                token visibility = "inherited"
-                quatd xformOp:orient = (0.9659256935, 0, 0.2588195406, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.05971200019000001, 0, 0.13282001019999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
-
-        def Xform "collisions"
-        {
-            def Xform "neck_pitch_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_10_1>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "lidar_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_4>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.014255000279999996, 0, 0.10675001150000002)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "mic_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_2>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.014255000279999996, 0, 0.18884003170000002)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "stereo_link" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/mesh_1_4>
-            )
-            {
-                uniform token purpose = "guide"
-                token visibility = "inherited"
-                quatd xformOp:orient = (0.9659256935, 0, 0.2588195406, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.05971200019000001, 0, 0.13282001019999995)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-        }
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.0072400011122226715, 0, 0.5591999888420105)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "lidar_link"
         {
-            quatd xformOp:orient = (1, 0, 0, 0)
+            quatd xformOp:orient = (-4.371138828673793e-8, 1, 0, -0)
             double3 xformOp:scale = (1, 1, 1)
-            double3 xformOp:translate = (-0.014255000278353691, 0, 0.1067499965429306)
+            double3 xformOp:translate = (-0.014255000278353691, 0, 0.12729999423027039)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1352,11 +714,367 @@ def Xform "robotera_l7"
 
         def Xform "stereo_link"
         {
-            quatd xformOp:orient = (0.9659256935119629, 0, 0.2588196396827698, 0)
+            quatd xformOp:orient = (-0.3535534143447876, 0.6123723983764648, -0.6123723983764648, 0.3535534143447876)
             double3 xformOp:scale = (1, 1, 1)
-            double3 xformOp:translate = (0.0597120001912117, 0, 0.1328199952840805)
+            double3 xformOp:translate = (0.07430800050497055, 0.04746145009994507, 0.12393999844789505)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "stereo_optical_frame"
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "neck_pitch_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_22>
+            )
+            {
+                token visibility = "inherited"
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.17000000178813934, 0.1599999964237213, 0.20000000298023224)
+                double3 xformOp:translate = (-0.019999999552965164, 0, 0.09500002861022949)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.085, -0.08, -0.1), (0.085, 0.08, 0.1)]
+                    double size = 1
+                }
+            }
+        }
+    }
+
+    def Xform "right_shoulder_pitch_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.1120000034570694, 0.40869998931884766)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "shoulder_pitch_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_14>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.09000000357627869, 0.11999999731779099, 0.09000000357627869)
+                double3 xformOp:translate = (0, -0.10999999940395355, -0.007000000216066837)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.045, -0.06, -0.045), (0.045, 0.06, 0.045)]
+                    double size = 1
+                }
+            }
+        }
+    }
+
+    def Xform "right_shoulder_roll_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.24500000476837158, 0.3926999866962433)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "shoulder_roll_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_15>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, -0.12999999523162842)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.045, -0.045, -0.065), (0.045, 0.045, 0.065)]
+                    double height = 0.12999999523162842
+                    double radius = 0.04500000178813934
+                }
+            }
+        }
+    }
+
+    def Xform "right_arm_yaw_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.24500000476837158, 0.3926999866962433)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "arm_yaw_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_16>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions"
+        {
+        }
+    }
+
+    def Xform "right_elbow_pitch_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.03123999945819378, -0.24500000476837158, 0.09869998693466187)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "elbow_pitch_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_17>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.09000000357627869, 0.07000000029802322, 0.12999999523162842)
+                double3 xformOp:translate = (-0.004999999888241291, 0, -0.03200000151991844)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.045, -0.035, -0.065), (0.045, 0.035, 0.065)]
+                    double size = 1
+                }
+            }
+        }
+    }
+
+    def Xform "right_elbow_yaw_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.24500000476837158, -0.14030000567436218)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "elbow_yaw_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_18>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.07000000029802322, 0.07000000029802322, 0.14000000059604645)
+                double3 xformOp:translate = (0, 0, 0.04800001159310341)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cube "box" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    float3[] extent = [(-0.035, -0.035, -0.07), (0.035, 0.035, 0.07)]
+                    double size = 1
+                }
+            }
+        }
+    }
+
+    def Xform "right_wrist_pitch_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.24500000476837158, -0.14030000567436218)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "wrist_pitch_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_19>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions"
+        {
+        }
+    }
+
+    def Xform "right_wrist_roll_link"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.047240000218153, -0.24500000476837158, -0.14030000567436218)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "right_tcp"
+        {
+            quatd xformOp:orient = (-3.0908619663705394e-8, 0.7071067690849304, -0.7071067690849304, 3.0908619663705394e-8)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, -0.050999999046325684)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
+
+        def Xform "visuals" (
+            instanceable = false
+        )
+        {
+            def Xform "wrist_roll_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/mesh_20>
+            )
+            {
+                token visibility = "inherited"
+                quatd xformOp:orient = (0, 0, 0, 1)
+                double3 xformOp:scale = (-1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "collisions" (
+            instanceable = false
+        )
+        {
+            def Xform "mesh_0"
+            {
+                uniform token purpose = "guide"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, -0.049890000373125076)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Cylinder "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.025, -0.025, -0.0075), (0.025, 0.025, 0.0075)]
+                    double height = 0.014999999664723873
+                    double radius = 0.02500000037252903
+                }
+            }
+        }
+    }
+
+    def Scope "Looks"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
     }
 }
 

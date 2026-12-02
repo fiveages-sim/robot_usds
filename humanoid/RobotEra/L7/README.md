@@ -1,134 +1,129 @@
 # RobotEra L7 (FaSim Isaac)
 
-Two-part humanoid USD: **L7_Upper** + **L7_Lower**, with XHand1 hands and head sensors attached through payloads. The default assembly is a world-fixed upper body with a 3-DoF waist, two 7-DoF arms and a 2-DoF neck.
+## Entry points and variants
 
-## Variants
+Top-level selections belong to `/L7`. The original defaults and variant order are
+retained.
 
-These selections belong to `/L7` in [L7.usda](L7.usda).
+| Variant | Default | Behavior |
+|---------|---------|----------|
+| `Upper` | `upper` | Loads the upper body |
+| `Lower` | `none` | `lower` adds both legs and releases the fixed upper-body root |
+| `EE_Left` / `EE_Right` | `none` | `xhand1` attaches the shared left/right hand; `none` omits that hand |
+| `Sensor` | `none` | `sensors` loads the D455/MID360 housings and RGB camera |
+| `Physics` | `physx` | PhysX for the assembly |
+| `ROS` | `none` | `enable` loads the clock, joint-state/command and camera bridge |
+| `Robot` | `none` | Existing `none` selection |
 
-| Variant | Default | Choices and behavior |
-|---------|---------|----------------------|
-| `Upper` | `upper` | Loads waist, torso, arms and neck from `L7_Upper` |
-| `Lower` | `none` | `lower` attaches both leg chains to the Upper pelvis and releases the fixed-world joint; `none` keeps the upper body world-fixed |
-| `EE_Left` / `EE_Right` | `none` | `xhand1` attaches the corresponding shared XHand1 hand to its wrist |
-| `Sensor` | `none` | `sensors` loads both D455 and MID360 under `L7_Upper`; `none` omits their payloads |
-| `Physics` | `physx` | The assembled asset exposes `physx` |
-| `ROS` | `none` | `enable` loads the clock, joint-state/command and camera bridge graphs |
-| `Robot` | `none` | The assembled asset exposes `none` |
-
-The standalone [L7_Upper](components/L7_Upper/L7_Upper.usda) has its own variants:
-`Physics=none/physics/physx`, `Sensor=none/sensors`, and `Robot=none/robot`.
-Its authored Sensor default is **sensors**, while Physics has no authored selection;
-select **physx** for a standalone physics preview. The assembled L7 selects Upper
-Physics through its own Physics payload and defaults Sensor to **none**.
-
-## Quick open
+For a fixed upper body with hands, camera and ROS, select:
 
 ```text
-robots/humanoid/RobotEra/L7/L7.usda                       # assembled asset
-robots/humanoid/RobotEra/L7/components/L7_Upper/L7_Upper.usda
-robots/humanoid/RobotEra/L7/components/L7_Lower/L7_Lower.usda
+Upper=upper  Lower=none  EE_Left=xhand1  EE_Right=xhand1
+Sensor=sensors  Physics=physx  ROS=enable
 ```
 
-For the upper-body setup, open `L7.usda` and select:
+Use `ROS=none` for a preview without ROS. Select `Lower=lower` for a full body.
+The standalone Upper retains Physics `none/physics/physx`, Sensor `none/sensors`
+and Robot `none/robot`. Its Sensor default is `sensors`; Physics has no authored
+selection. The standalone Lower defaults to `Physics=physx`.
+
+## Shared hand assembly
+
+The restored hierarchy is:
 
 ```text
-Upper    = upper
-Lower    = none
-EE_Left  = xhand1
-EE_Right = xhand1
-Sensor   = sensors
-Physics  = physx
-ROS      = enable       # use none for a preview without ROS
+/L7/L7_Upper/left_wrist_roll_link/Xhand1
+    hand_base/AssemblerFixedJoint
+    hand_index_bend_link
+    ...
+    joints/left_hand_*
+/L7/L7_Upper/right_wrist_roll_link/Xhand1
+    hand_base/AssemblerFixedJoint
+    ...
+    joints/right_hand_*
 ```
 
-For a full-body assembly, select `Lower=lower`. The Lower payload disables its
-duplicate pelvis and attaches both hip chains to `L7_Upper/base`. It disables
-`L7_Upper/root_joint` and places the articulation root on the Upper pelvis.
-The supplied ROS WBC configuration and bridge setup below target the fixed upper
-body; selecting Lower does not provide a leg or walking controller.
+The fixed joint connects the wrist-roll rigid body to the hand's own `hand_base`.
+The hand selects `Physics=physx`, Side `left` or `right`, and Flange, Sensor,
+Robot and ROS `none`, as in the original assembly. Its independent `root_joint`
+is disabled so it joins the L7 articulation rather than creating another root.
+
+Both mounts translate `(0, 0, -0.051)` m relative to their wrist-roll links.
+Orientation is derived from the new left/right TCP frames with the shared hand's
+original 180-degree local Z correction. The payload transform and fixed joint
+use the same mount, preserving closure at the attachment.
+
+Wrist mass, center of mass and inertia are copied directly from the no-hand source:
+each wrist has mass **0.091311 kg**. No palm inertia is subtracted or reconstructed.
+The shared hand contributes its own independent palm and finger masses, inertias,
+limits, collision settings and existing drive tuning. Hand data does not come
+from the embedded hands of `12.1`.
+
+The body has 19 upper-body DoF and 12 leg DoF. Each hand adds 12 DoF; a complete
+assembly has **55 DoF**, 58 rigid bodies and two wrist-to-hand fixed joints.
+
+## Articulation roots
+
+With `Lower=none`, `/L7/L7_Upper/root_joint` fixes the upper body to the world and
+owns the articulation root. With `Lower=lower`, that fixed joint is disabled and
+the articulation root moves to `/L7/L7_Upper/base`.
+
+The lower component's standalone `base` and `root_joint` are disabled when it is
+assembled, and both hips attach to the Upper base. The two hand `root_joint`
+prims are also disabled on assembly. These inactive prims are deliberate payload
+overrides and may appear grey in the Stage tree; they are not active joints.
+
+## Head sensors
+
+Sensor housing meshes, materials and world poses come from the no-hand source.
+The Sensor payload routes them to the existing sensor paths, and retains the
+existing camera intrinsics, exposure and ROS camera path.
+
+| Item | Path relative to `/L7/L7_Upper/neck_pitch_link` |
+|------|------------------------------------------------|
+| MID360 housing | `lidar_link/mid360_mount/MID360` |
+| D455 housing | `stereo_link/stereo_optical_frame/D455` |
+| RGB camera | `stereo_link/Camera` |
+
+The lidar frame is at `(-0.014255, 0, 0.127300)` m, with a 180-degree X rotation.
+The stereo frame is at `(0.074308, 0.04746145, 0.123940)` m with the source
+orientation; the optical frame is coincident with it. Old housing mount corrections
+are not reapplied. The camera rotates 180 degrees about optical X to convert
+ROS optical axes to USD camera axes. MID360 is a visual housing; no lidar scan
+or point-cloud publisher is added. The historical, unused `mid360_from_glb.usdc`
+file is retained for layout continuity.
 
 ## ROS control
 
-The ROS source package is `robotera_l7_description` under
-`~/ros2_ws/src/robot-descriptions/humanoid/RobotEra/`.
-Its README covers build, RViz, hardware selection and controller configuration.
+The existing ROS OmniGraph file is unchanged. Topics remain `/clock`,
+`/isaac/joint_states`, `/isaac/joint_command`, `camera/color/image_raw` and
+`camera/color/camera_info`. The camera gate skips rendering with Sensor disabled.
 
-For the fixed upper body, keep `Lower=none`, enable both XHand1 payloads, select
-`ROS=enable`, then start simulation. In a ROS terminal:
+The existing joint bridge targets `/L7/L7_Upper/root_joint`. Use `Lower=none`
+for that fixed-upper ROS setup. Selecting legs does not retarget the bridge or
+supply a walking controller. The ROS workspace and controller models are unchanged.
 
 ```bash
 source ~/ros2_ws/install/setup.bash
 ros2 launch ocs2_arm_controller full_body.launch.py robot:=robotera_l7 hardware:=isaac
 ```
 
-The articulation root is `/L7/L7_Upper/root_joint`. The graph is authored against
-this upper-body root; Lower composition changes that root as described above.
+## Layout and verification
 
-| Topic | Direction relative to Isaac | Content |
-|-------|-----------------------------|---------|
-| `/clock` | Publishes | Simulation time |
-| `/isaac/joint_states` | Publishes | Articulation joint states |
-| `/isaac/joint_command` | Subscribes | Joint commands for the articulation controller |
-| `camera/color/image_raw` | Publishes | D455 RGB image, when Sensor is enabled |
-| `camera/color/camera_info` | Publishes | Camera information, when Sensor is enabled |
+The original `L7.usda`, `components/L7_Upper`, `components/L7_Lower` and top-level
+payload directories remain. `payloads/EE_Left/xhand1.usda` and
+`payloads/EE_Right/xhand1.usda` reference the shared hand directly, as before.
+There is no `components/L7_Upper/payloads/Hands` directory or flat embedded finger
+rigid bodies beneath Upper.
 
-The WBC model has **19 DOF** in order `[waist×3 | left arm×7 | right arm×7 | neck×2]`.
-Its default modes are `HM_DUAL_RELATIVE_FIXED_BASE` and `HEAD_GAZE`.
-The planning URDF freezes finger joints; the control model retains hand interfaces.
-Controller/WBC update rate is 100 Hz and MPC frequency is 50 Hz.
+Build script, pre-change backup, checksums and verification results are under
+`/home/fiveages/workspace/l7_isaac_ws/artifacts/l7_nohand_xhand_20261201/`.
+Verification covers all 32 Lower/EE/Sensor/ROS combinations, repeated hand
+switching and standalone physics modes. It compares 32 body rigid bodies,
+31 body joints and 45 body meshes to the no-hand source, plus 26 hand rigid bodies,
+24 hand joints and 96 hand meshes to the shared hand source. Body geometry and
+material resource files are byte-identical to the no-hand source. The maximum
+joint-frame gap at zero pose is 8.59e-8 m / 2.40e-5 degrees.
 
-## Head sensors
-
-Both sensors follow `neck_pitch_link` and load from the
-[Upper Sensor payload](components/L7_Upper/payloads/Sensor/sensors.usda).
-`Sensor=none` removes both sensor payloads. The camera graph skips rendering when
-its camera prim is absent.
-
-| Sensor | Mesh source | Composed path under `/L7/L7_Upper` |
-|--------|-------------|-------------------------------------|
-| D455 | Shared `robots/sensors/realsense/d455.usd`, corresponding to `sensor_models/meshes/realsense/d455.glb` | `neck_pitch_link/stereo_link/stereo_optical_frame/D455` |
-| MID360 | Existing `sensor_models/meshes/livox/mid360.glb`, converted to the L7-local [mid360_from_glb.usdc](components/L7_Upper/payloads/Sensor/mid360_from_glb.usdc) | `neck_pitch_link/lidar_link/mid360_mount/MID360` |
-
-The camera prim is `neck_pitch_link/stereo_link/Camera`, with ROS frame ID
-`stereo_optical_frame` (+Z forward, +X right, +Y down).
-
-MID360 uses the existing shared GLB as its sole geometry source, without changing
-the shared `common` directory. The local USD bakes GLB node transforms and retains
-native scale, Z-up coordinates, triangles, normals and constant PBR materials.
-Its root records the source GLB path and SHA256 for verification.
-
-`lidar_link` remains at `xyz=(-0.014255, 0, 0.10675)` relative to the neck-pitch link.
-The MID360 mount adds `xyz=(0.000005, 0, 0.01315)` and a 180-degree X rotation,
-matching the ROS visual and aligning the dome center to the original head sphere.
-The dome has about 0.5 mm radial clearance; its flat tip differs from the original
-full spherical tip. The housing is visual geometry only: no lidar scan sensor or
-point-cloud publisher is configured. Existing head mass properties are retained.
-
-In ROS xacro, both housings use `xacro:unless value="$(arg isaac)"`:
-`isaac:=false` loads their GLBs; `isaac:=true` omits the URDF visuals while retaining
-the frames. The USD Sensor variant separately controls loading in Isaac.
-Keep the original `meshes/body/lidar_link.glb` as a historical 5 mm frame marker;
-it is not the lidar housing. Its imported marker visual and collider are disabled.
-
-## Asset layout and maintenance
-
-| Path | Role |
-|------|------|
-| `L7.usda` | Assembly entry point and top-level variants |
-| `components/L7_Upper/` | Upper geometry, physics, sensor and robot layers |
-| `components/L7_Lower/` | Standalone leg component and physics layers |
-| `payloads/Upper/`, `payloads/Lower/` | Component composition and articulation-root handling |
-| `payloads/EE_Left/`, `payloads/EE_Right/` | Shared XHand1 attachments and fixed joints |
-| `payloads/ROS/enable.usda` | Clock, joint bridge and camera graphs |
-| `components/L7_Upper/payloads/Sensor/` | D455/MID360 mounts and the GLB-derived MID360 USD |
-
-When rebuilding from ROS, expand the description with `type:=none isaac:=true`
-so hand and sensor housing meshes are supplied by their USD payloads. Preserve
-the assembly's hand mounts, Sensor variants and ROS graph layers during reimport.
-
-The MID360 conversion and verification scripts are currently in
-`~/ros2_ws/artifacts/l7_lidar/` (`export_mid360.py`, `validate_mount.py`).
-The exporter requires `pxr`, `trimesh` and `numpy`, reads the shared GLB, and stages
-`mid360_from_glb.usdc` for the L7 Sensor directory. Re-run conversion after a source
-GLB update and verify the mounted geometry before replacing the payload asset.
+The environment cannot access the NVIDIA driver. Isaac playback, rendering and
+live ROS publications have not been verified by this update.
