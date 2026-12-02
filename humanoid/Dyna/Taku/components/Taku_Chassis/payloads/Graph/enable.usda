@@ -151,15 +151,25 @@ def "Taku_Chassis"
                     }
                 )
                 prepend uint inputs:execIn.connect = </Taku_Chassis/Graphs/steering_wheel_controller/OnPlaybackTick.outputs:tick>
+                custom double inputs:alignFull = 0.13962634015954636
+                custom double inputs:alignZero = 0.6108652381980153
+                custom double inputs:angularDeadband = 0.05
+                custom double inputs:commandTimeout = 0.25
+                custom double inputs:flipHysteresis = 0.3490658503988659
                 custom double inputs:flipVelocityScale = 0.15
+                custom bool inputs:holdSteerOnStop = 1
+                custom double inputs:linearDeadband = 0.02
                 custom double inputs:linearGain = 16
                 custom int inputs:msgCount
                 prepend int inputs:msgCount.connect = </Taku_Chassis/Graphs/steering_wheel_controller/cmd_msg_counter.outputs:count>
                 custom double inputs:simTime
                 prepend double inputs:simTime.connect = </Taku_Chassis/Graphs/steering_wheel_controller/ReadSimTime.outputs:simulationTime>
+                custom double inputs:steerSlew = 3.141592653589793
+                custom token[] inputs:steerJointNames = ["agv_left_front_steering_joint", "agv_left_back_steering_joint", "agv_right_back_steering_joint", "agv_right_front_steering_joint"]
+                custom token[] inputs:wheelJointNames = ["agv_left_front_rotate_joint", "agv_left_back_rotate_joint", "agv_right_back_rotate_joint", "agv_right_front_rotate_joint"]
+                custom double[] inputs:wheelXY = [0.2745, 0.2045, -0.2745, 0.2045, -0.2745, -0.2045, 0.2745, -0.2045]
                 token node:type = "fasim.steering.nodes.SwerveController"
                 int node:typeVersion = 1
-                custom token inputs:profile = "taku"
                 custom uint outputs:execOut (
                     customData = {
                         bool isExecution = 1
