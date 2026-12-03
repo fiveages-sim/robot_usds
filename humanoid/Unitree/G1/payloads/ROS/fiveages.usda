@@ -152,12 +152,11 @@ over "G1"
             }
 
             # Sim time for the world -> base_link TF stamp. Driven by OnPlaybackTick
-            # (this Automatic graph) but returns true physics sim time. resetOnStop
-            # kept at 0 to match Isaac's own usage on G1; the ROS_Clock graph owns
-            # /clock with resetOnStop=1 so both share one timeline after Stop->Play.
+            # (this Automatic graph). Match ROS_Clock/resetOnStop so the base TF,
+            # joint TF and /clock stay in the same time domain after Stop->Play.
             def OmniGraphNode "ReadSimTime"
             {
-                custom bool inputs:resetOnStop = 0
+                custom bool inputs:resetOnStop = 1
                 token node:type = "isaacsim.core.nodes.IsaacReadSimulationTime"
                 int node:typeVersion = 1
                 custom double outputs:simulationTime
