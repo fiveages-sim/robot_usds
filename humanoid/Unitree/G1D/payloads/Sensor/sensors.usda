@@ -21,5 +21,34 @@ over "G1D"
         }
     )
     {
+        # G1_Body Sensor payload authors the optical Camera only ("No RealSense
+        # mesh"); mount the shared RealSense D435 mesh here (G1-D only, same
+        # transform as Zerith H1's head camera).
+        over "torso_link"
+        {
+            over "d435_link"
+            {
+                over "head_camera"
+                {
+                    def "d435" (
+                        prepend payload = @../../../../../sensors/realsense/d435.usd@
+                    )
+                    {
+                        double xformOp:rotateX = 90
+                        double xformOp:rotateX:unitsResolve = 90
+                        double xformOp:rotateZ = 90
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX:unitsResolve", "xformOp:rotateZ", "xformOp:rotateX", "xformOp:scale"]
+
+                        # d435.usd ships its own optical-frame Camera; keep only
+                        # the G1_Body head_camera Camera prim.
+                        over "optical_frame" (active = false)
+                        {
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -50,6 +50,12 @@ def "G1D"
                 {
                     over "dex1_base_link"
                     {
+                        # Inertial calibration from unitree_ros g1_d_with_dex1_1.urdf
+                        # (official Dex1_1; link frames here coincide with the Dex1 base).
+                        float physics:mass = 0.3649
+                        point3f physics:centerOfMass = (0.038124, -5.1021e-05, 7.257e-05)
+                        float3 physics:diagonalInertia = (7.13872509684e-05, 9.18615015394e-05, 0.000130590247492)
+                        quatf physics:principalAxes = (0.707558073665, -0.00848443207662, -0.706536901089, 0.00975675170728)
                         def PhysicsFixedJoint "AssemblerFixedJoint"
                         {
                             rel physics:body0 = </G1D/G1_Arms/right_wrist_yaw_link/right_tcp>
@@ -60,6 +66,20 @@ def "G1D"
                             point3f physics:localPos1 = (0, 0, 0)
                             quatf physics:localRot0 = (1, 0, 0, 0)
                             quatf physics:localRot1 = (1, 0, 0, 0)
+                        }
+                        over "dex1_finger_link_1"
+                        {
+                            float physics:mass = 0.092189
+                            point3f physics:centerOfMass = (0.073381, -0.011357, 0.008708)
+                            float3 physics:diagonalInertia = (1.52951626024e-05, 2.58106102566e-05, 3.6761227141e-05)
+                            quatf physics:principalAxes = (0.0254469272579, 0.726332686991, -0.686491568011, -0.0228606375856)
+                        }
+                        over "dex1_finger_link_2"
+                        {
+                            float physics:mass = 0.092189
+                            point3f physics:centerOfMass = (0.073381, 0.011357, -0.008708)
+                            float3 physics:diagonalInertia = (1.52951626024e-05, 2.58106102566e-05, 3.6761227141e-05)
+                            quatf physics:principalAxes = (0.0228606375856, -0.686491568011, 0.726332686991, -0.0254469272579)
                         }
                     }
                 }

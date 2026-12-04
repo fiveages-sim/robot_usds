@@ -115,7 +115,9 @@ def Xform "Skye"
             {
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </Skye/base_link> (
+                    # base_link 比 base_footprint 高 0.04（URDF base_footprint_joint）。
+                    # 相对 odom 要量 footprint，别把 CAD/body 系当 footprint 发。
+                    custom rel inputs:chassisPrim = </Skye/Linkhou_S2/base_footprint> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {

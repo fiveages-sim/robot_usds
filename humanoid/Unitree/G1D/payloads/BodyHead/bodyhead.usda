@@ -28,6 +28,13 @@ over "G1D"
             delete apiSchemas = ["PhysicsArticulationRootAPI", "PhysxArticulationAPI", "NewtonArticulationRootAPI"]
         )
         {
+            # Inertial calibration from unitree_ros robots/g1_d_description/g1_d_with_dex1_1.urdf
+            # torso_link: official mass/COM/inertia, COM z shifted +9.8 mm into the G1 torso frame.
+            float physics:mass = 8.562
+            point3f physics:centerOfMass = (0.002601, 0.000257, 0.163519)
+            float3 physics:diagonalInertia = (0.0307214811484, 0.0535348214088, 0.0657619764428)
+            quatf physics:principalAxes = (0.00385233696689, -0.689325383432, 0.00142476509184, 0.724440228936)
+
             def PhysicsRevoluteJoint "waist_yaw_joint" (
                 prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular", "PhysxJointAPI"]
             )

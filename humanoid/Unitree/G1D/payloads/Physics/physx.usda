@@ -26,9 +26,11 @@ over "G1D" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        float physics:mass = 8
-        float3 physics:diagonalInertia = (0.8, 0.8, 1.2)
-        point3f physics:centerOfMass = (0, 0, 0.05)
+        # Synthetic assembler hub (official G1-D URDF has no base_link): keep it
+        # dynamically negligible so total mass matches the official model.
+        float physics:mass = 0.001
+        point3f physics:centerOfMass = (0, 0, 0)
+        float3 physics:diagonalInertia = (1e-06, 1e-06, 1e-06)
         quatf physics:principalAxes = (1, 0, 0, 0)
     }
 

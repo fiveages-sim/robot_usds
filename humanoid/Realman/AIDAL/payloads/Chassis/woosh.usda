@@ -56,9 +56,21 @@ def Xform "Realman_AIDAL"
 
             over "ROS_Odometry"
             {
+                # ROS=fiveages: /clock restarts at 0 on Stop→Play, the chassis
+                # odom/TF stamp must restart with it (mount is stronger than the
+                # chassis asset, whose graph still says 0).
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </Realman_AIDAL/base_link> (
+                    # Urdf/planning 的 base_footprint 就是底盘 base_footprint：
+                    # base_link 是 CAD 坐标系，比 footprint 多绕 Z 转 90° 且带
+                    # (0.0156, 0, 0.238) 偏移。量 base_link 再当 base_footprint
+                    # 发布，会让 odom/TF 整体偏 90° —— 就是 x/y 互换的来源。
+                    custom rel inputs:chassisPrim = </Realman_AIDAL/Woosh_AGV/base_footprint> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {
@@ -67,6 +79,185 @@ def Xform "Realman_AIDAL"
                             }
                         }
                     )
+                }
+
+                # world→odom：Play 首帧锁存底盘 base_footprint 的世界位姿；
+                # odom→base_footprint 用 IsaacComputeOdometry 的相对位移。
+                # 这样 spawn 在哪、朝向如何，world→base_footprint 都对；
+                # 否则 world→odom 恒等 + 相对 odom 会丢掉 spawn 位姿。
+                over "TFWorld2Odom"
+                {
+                    # 去掉底盘资产里直连 OnPlaybackTick 的 exec：world→odom 必须由
+                    # Latch 输出驱动，否则同一帧会执行两次。
+                    delete uint inputs:execIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/OnPlaybackTick.outputs:tick>
+                    prepend uint inputs:execIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/LatchWorld2Odom.outputs:execOut>
+                    prepend quatd inputs:rotation.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/LatchWorld2Odom.outputs:rotation>
+                    prepend vector3d inputs:translation.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/LatchWorld2Odom.outputs:translation>
+                    custom bool inputs:staticPublisher = 0
+                }
+
+                def OmniGraphNode "ComputeWorldChassis"
+                {
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    prepend uint inputs:execIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/OnPlaybackTick.outputs:tick>
+                    # 空 parentPrim = 相对 World；rel 必须写出来，否则 fabric 报
+                    # "attribute inputs:parentPrim not found"。
+                    custom rel inputs:parentPrim (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom rel inputs:targetPrims = </Realman_AIDAL/Woosh_AGV/base_footprint> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    token node:type = "isaacsim.core.nodes.IsaacComputeTransformTree"
+                    int node:typeVersion = 1
+                    custom uint outputs:execOut (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom double4[] outputs:orientations
+                    custom double3[] outputs:translations
+                }
+
+                def OmniGraphNode "ChassisWorldTranslation"
+                {
+                    custom double3[] inputs:array
+                    prepend double3[] inputs:array.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:translations>
+                    custom int inputs:index = 0
+                    token node:type = "omni.graph.nodes.ArrayIndex"
+                    int node:typeVersion = 1
+                    custom double3 outputs:value
+                }
+
+                def OmniGraphNode "ChassisWorldOrientation"
+                {
+                    custom double4[] inputs:array
+                    prepend double4[] inputs:array.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:orientations>
+                    custom int inputs:index = 0
+                    token node:type = "omni.graph.nodes.ArrayIndex"
+                    int node:typeVersion = 1
+                    custom double4 outputs:value
+                }
+
+                def OmniGraphNode "LatchWorld2Odom"
+                {
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    prepend uint inputs:execIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:execOut>
+                    custom double3 inputs:translationIn
+                    prepend double3 inputs:translationIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ChassisWorldTranslation.outputs:value>
+                    custom double4 inputs:orientationIn
+                    prepend double4 inputs:orientationIn.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ChassisWorldOrientation.outputs:value>
+                    # IsaacComputeOdometry 的相对位移，Play 后接近 0。
+                    custom vector3d inputs:odomTranslation
+                    prepend vector3d inputs:odomTranslation.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ComputeOdometry.outputs:position>
+                    custom double inputs:simTime
+                    prepend double inputs:simTime.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/ReadSimTime.outputs:simulationTime>
+                    custom double inputs:frame
+                    prepend double inputs:frame.connect = </Realman_AIDAL/Woosh_AGV/Graphs/ROS_Odometry/OnPlaybackTick.outputs:frame>
+                    # base_footprint 已经在地面；CAD 偏移由 RSP 的 base_footprint→base_link 负责。
+                    custom double inputs:footprintZ = 0
+                    custom bool inputs:usePath = 0
+                    custom string inputs:script = """
+def setup(db):
+    db.state.latched = False
+    db.state.lastSimTime = -1.0
+    db.state.lastFrame = -1.0
+    db.state.settle = 0
+
+def cleanup(db):
+    db.state.latched = False
+    db.state.lastSimTime = -1.0
+    db.state.lastFrame = -1.0
+    db.state.settle = 0
+
+def _sample(db):
+    t = db.inputs.translationIn
+    q = db.inputs.orientationIn
+    db.state.tx = float(t[0])
+    db.state.ty = float(t[1])
+    db.state.tz = float(t[2])
+    # CTT orientations are (x, y, z, w); RawTransform quatd is IJKR.
+    db.state.qx = float(q[0])
+    db.state.qy = float(q[1])
+    db.state.qz = float(q[2])
+    db.state.qw = float(q[3])
+    db.state.latched = True
+
+def compute(db):
+    sim_t = float(db.inputs.simTime)
+    frame = float(db.inputs.frame)
+    last_t = float(db.state.lastSimTime)
+    last_f = float(db.state.lastFrame)
+    t = db.inputs.translationIn
+    odom = db.inputs.odomTranslation
+    ox = float(odom[0]); oy = float(odom[1]); oz = float(odom[2])
+    # Stop→Play：simTime 回绕 / frame 回退都会重锁。setup() 不会重跑。
+    restart = (
+        (not db.state.latched)
+        or (last_t < 0.0)
+        or (sim_t + 1e-9 < last_t)
+        or (last_f >= 0.0 and frame + 0.5 < last_f)
+    )
+    # 兜底：相对 odom 接近 0（刚 Play）但底盘世界位姿已偏离锁存值。
+    if db.state.latched and (ox * ox + oy * oy + oz * oz) < 1e-4:
+        dx = float(t[0]) - float(db.state.tx)
+        dy = float(t[1]) - float(db.state.ty)
+        if (dx * dx + dy * dy) > 0.01:
+            restart = True
+    if restart:
+        db.state.settle = 30
+    if (not db.state.latched) or int(db.state.settle) > 0:
+        _sample(db)
+        if int(db.state.settle) > 0:
+            db.state.settle = int(db.state.settle) - 1
+    db.state.lastSimTime = sim_t
+    db.state.lastFrame = frame
+    z = float(db.inputs.footprintZ)
+    db.outputs.translation = (db.state.tx, db.state.ty, db.state.tz - z)
+    db.outputs.rotation = (db.state.qx, db.state.qy, db.state.qz, db.state.qw)
+    return True
+"""
+                    token node:type = "omni.graph.scriptnode.ScriptNode"
+                    int node:typeVersion = 2
+                    custom uint outputs:execOut (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom vector3d outputs:translation
+                    custom quatd outputs:rotation
+                    custom bool state:latched = 0
+                    custom double state:lastSimTime = -1
+                    custom double state:lastFrame = -1
+                    custom int state:settle = 0
+                    custom double state:tx = 0
+                    custom double state:ty = 0
+                    custom double state:tz = 0
+                    custom double state:qx = 0
+                    custom double state:qy = 0
+                    custom double state:qz = 0
+                    custom double state:qw = 1
+                    custom bool state:omni_initialized
                 }
             }
         }
