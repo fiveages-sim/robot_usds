@@ -5,8 +5,9 @@
     upAxis = "Z"
     doc = """G1 Camera=enable: turn on the camera publisher graphs.
 
-和 G1D/payloads/Camera/enable.usda 完全同构 —— 本层**没有任何 OmniGraph**，
-只把子组件的 ROS 变体切到 `enable`，发布图归组件自己所有：
+本层把子组件的 ROS 变体切到 `enable`，发布图归组件自己所有。
+G1 单独覆盖头部发布尺寸为 1280x720，与 SDG 新训练配置保持一致；
+双腕继续使用组件的 640x480，不改变 G1D 的共享组件默认值：
 
   G1_Body  -> /head_camera/{rgb,depth,camera_info}
               (graph in G1_Body/payloads/ROS/enable.usda)
@@ -37,6 +38,17 @@ over "G1"
         }
     )
     {
+        over "Graph"
+        {
+            over "ROS_G1BodyCamera"
+            {
+                over "RenderProduct"
+                {
+                    custom uint inputs:width = 1280
+                    custom uint inputs:height = 720
+                }
+            }
+        }
     }
 
     over "G1_Arms"
