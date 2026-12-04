@@ -22,30 +22,38 @@ over "G1D"
     )
     {
         # G1_Body Sensor payload authors the optical Camera only ("No RealSense
-        # mesh"); mount the shared RealSense D435 mesh here (G1-D only, same
-        # transform as Zerith H1's head camera).
+        # mesh"). Mirror the recalibrated description's two links: d435_link is
+        # the D435 camera_link/mesh origin; head_camera (Camera) is the real
+        # left-imager optical frame at -17.53 mm along X in d435_link.
+        # d435.usd's local axes: +X = forward, +Z = width, +Y = height/symmetric;
+        # rotate about Y by -90 deg so width->d435_link X and forward->d435_link Z.
         over "torso_link"
         {
             over "d435_link"
             {
+                double3 xformOp:translate = (0.0576235, 0.0, 0.42987)
+
                 over "head_camera"
                 {
-                    def "d435" (
-                        prepend payload = @../../../../../sensors/realsense/d435.usd@
-                    )
-                    {
-                        double xformOp:rotateX = 90
-                        double xformOp:rotateX:unitsResolve = 90
-                        double xformOp:rotateZ = 90
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX:unitsResolve", "xformOp:rotateZ", "xformOp:rotateX", "xformOp:scale"]
+                    double3 xformOp:translate = (-0.01753, 0, 0)
+                }
 
-                        # d435.usd ships its own optical-frame Camera; keep only
-                        # the G1_Body head_camera Camera prim.
-                        over "optical_frame" (active = false)
-                        {
-                        }
+                def "d435" (
+                    prepend payload = @../../../../../sensors/realsense/d435.usd@
+                )
+                {
+                    double xformOp:rotateY = -90
+                    # D435 mesh visual is 180 deg off around the viewing axis in
+                    # Isaac while the Camera pose is correct; rotate about link Z.
+                    double xformOp:rotateZ = 180
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:rotateY", "xformOp:scale"]
+
+                    # d435.usd ships its own optical-frame Camera; keep only the
+                    # G1_Body head_camera Camera prim.
+                    over "optical_frame" (active = false)
+                    {
                     }
                 }
             }
