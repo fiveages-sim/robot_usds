@@ -9,7 +9,10 @@ CAD brace (unmirrored) is used on Side=left; right is the Y-mirror (scale +1 on 
 Kit install lives ONLY inside mount variants (local xformOp:orient on d405_kit
 would beat the variant and pin both hands to +90): left Rz=+90, right Rz=-90.
 Side payloads sticky-select mount.
-Optical Camera: left_hand_camera / right_hand_camera (D405 FOV, look along mesh +X).
+Optical Camera: left_hand_camera / right_hand_camera (D405 FOV, look along mesh +X),
+authored under d405/optical_frame like Galbot Golf's Camera_Left/Right payloads: the
+sensor asset's own optical_frame/Camera is deactivated so each hand exposes exactly
+one camera prim.
 ROS publishing is a separate Xhand1 variant (ROS=enable); this layer stays visual.
 """
     metersPerUnit = 1
@@ -67,21 +70,32 @@ def "Xhand1"
                             float3 xformOp:scale = (1, 1, 1)
                             double3 xformOp:translate = (0, 0, 0)
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+                            over "optical_frame"
+                            {
+                                # D405 资产自带 optical_frame/Camera；按 Galbot Golf 的约定停用它，
+                                # 只保留下面这个按手命名的相机 prim。
+                                over "Camera" (
+                                    active = false
+                                )
+                                {
+                                }
+
+                                def Camera "left_hand_camera"
+                                {
+                                    float2 clippingRange = (0.01, 10000000)
+                                    float focalLength = 18.147562
+                                    float focusDistance = 400
+                                    float horizontalAperture = 34.44279
+                                    token projection = "perspective"
+                                    float verticalAperture = 20.11872
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
                         }
 
-                        def Camera "left_hand_camera"
-                        {
-                            float2 clippingRange = (0.01, 10000000)
-                            float focalLength = 18.147562
-                            float focusDistance = 400
-                            float horizontalAperture = 34.44279
-                            token projection = "perspective"
-                            float verticalAperture = 20.11872
-                            quatd xformOp:orient = (0.5, 0.5, -0.5, -0.5)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
                     }
                 }
                 "right" {
@@ -122,21 +136,32 @@ def "Xhand1"
                             float3 xformOp:scale = (1, 1, 1)
                             double3 xformOp:translate = (0, 0, 0)
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+                            over "optical_frame"
+                            {
+                                # D405 资产自带 optical_frame/Camera；按 Galbot Golf 的约定停用它，
+                                # 只保留下面这个按手命名的相机 prim。
+                                over "Camera" (
+                                    active = false
+                                )
+                                {
+                                }
+
+                                def Camera "right_hand_camera"
+                                {
+                                    float2 clippingRange = (0.01, 10000000)
+                                    float focalLength = 18.147562
+                                    float focusDistance = 400
+                                    float horizontalAperture = 34.44279
+                                    token projection = "perspective"
+                                    float verticalAperture = 20.11872
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
                         }
 
-                        def Camera "right_hand_camera"
-                        {
-                            float2 clippingRange = (0.01, 10000000)
-                            float focalLength = 18.147562
-                            float focusDistance = 400
-                            float horizontalAperture = 34.44279
-                            token projection = "perspective"
-                            float verticalAperture = 20.11872
-                            quatd xformOp:orient = (0.5, -0.5, -0.5, 0.5)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
                     }
                 }
             }
