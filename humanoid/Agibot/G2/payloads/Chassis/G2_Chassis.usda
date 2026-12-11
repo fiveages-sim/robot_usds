@@ -10,7 +10,6 @@ def Xform "G2"
     def "G2_Chassis" (
         prepend payload = @../../../../../mobile_base/Linkhou/G2_Chassis/G2_Chassis.usda@
         variants = {
-            string ROS = "enable"
             string Sensor = "sensors"
         }
     )
@@ -92,7 +91,7 @@ def Xform "G2"
             {
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </G2/base_link> (
+                    custom rel inputs:chassisPrim = </G2/G2_Chassis/base_footprint> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {
@@ -109,7 +108,7 @@ def Xform "G2"
                 over "articulation_controller"
                 {
                     custom token[] inputs:jointNames = ["fl_steer_joint", "rl_steer_joint", "rr_steer_joint", "fr_steer_joint"]
-                    custom rel inputs:targetPrim = </G2> (
+                    custom rel inputs:targetPrim = </G2/base_link> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {
@@ -123,7 +122,7 @@ def Xform "G2"
                 over "articulation_controller_01"
                 {
                     custom token[] inputs:jointNames = ["fl_wheel_joint", "rl_wheel_joint", "rr_wheel_joint", "fr_wheel_joint"]
-                    custom rel inputs:targetPrim = </G2> (
+                    custom rel inputs:targetPrim = </G2/base_link> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {

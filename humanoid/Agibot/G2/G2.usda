@@ -21,7 +21,7 @@ def Xform "G2" (
         string Robot = "robot"
         string Sensor = "none"
     }
-    prepend variantSets = ["Physics", "Chassis", "Arm_Left", "Arm_Right", "ROS"]
+    prepend variantSets = ["Physics", "ROS", "Chassis", "Arm_Left", "Arm_Right"]
     append variantSets = ["Robot", "Sensor"]
 )
 {
@@ -107,11 +107,37 @@ def Xform "G2" (
         "enable" (
             prepend payload = @./payloads/ROS/ros2.usda@
         ) {
+            over "G2_Chassis" (
+                variants = {
+                    string ROS = "enable"
+                }
+            )
+            {
+            }
+
+        }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
+        ) {
+            over "G2_Chassis" (
+                variants = {
+                    string ROS = "enable"
+                }
+            )
+            {
+            }
 
         }
         "none" (
             prepend payload = @./payloads/ROS/none.usda@
         ) {
+            over "G2_Chassis" (
+                variants = {
+                    string ROS = "none"
+                }
+            )
+            {
+            }
 
         }
     }
