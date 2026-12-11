@@ -5,7 +5,7 @@
     ]
     defaultPrim = "M6_CCS"
     doc = """EE=Xhand1 mount.
-Weld tcp -> hand_base; FixedJoint matches mount xform (T z=0.028644, Rz=+180). Disable hand root_joint.
+Weld tcp -> hand_base; FixedJoint matches mount xform (T z=0.028644, Rz=+180; Rz=+140 / ΔRz=-40 for Sensor=d405_v2). Disable hand root_joint.
 Hand Side=default, Flange=default (AG2F90 metal + Xhand print, shifted -0.024144 in hand_base Z).
 Palm sits after the print stack; Rz=+180 vs tcp (not o6's Rz=+90).
 """
@@ -23,9 +23,9 @@ def Xform "M6_CCS"
                     string Flange = "default"
                     string Side = "default"
                 }
+                prepend variantSets = "Sensor"
             )
             {
-                quatd xformOp:orient = (0, 0, 0, 1)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0.028644)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
@@ -45,7 +45,6 @@ def Xform "M6_CCS"
                         rel physics:body1 = </M6_CCS/link7/tcp/Xhand1/hand_base>
                         point3f physics:localPos0 = (0, 0, 0.028644)
                         point3f physics:localPos1 = (0, 0, 0)
-                        quatf physics:localRot0 = (0, 0, 0, 1)
                         quatf physics:localRot1 = (1, 0, 0, 0)
                     }
                 }
@@ -124,6 +123,52 @@ def Xform "M6_CCS"
                     float state:angular:physics:velocity = 0
                 }
 
+                }
+                variantSet "Sensor" = {
+                    "none" {
+                        quatd xformOp:orient = (0, 0, 0, 1)
+
+                        over "hand_base"
+                        {
+                            over "AssemblerFixedJoint"
+                            {
+                                quatf physics:localRot0 = (0, 0, 0, 1)
+                            }
+                        }
+                    }
+                    "sensors" {
+                        quatd xformOp:orient = (0, 0, 0, 1)
+
+                        over "hand_base"
+                        {
+                            over "AssemblerFixedJoint"
+                            {
+                                quatf physics:localRot0 = (0, 0, 0, 1)
+                            }
+                        }
+                    }
+                    "d405" {
+                        quatd xformOp:orient = (0, 0, 0, 1)
+
+                        over "hand_base"
+                        {
+                            over "AssemblerFixedJoint"
+                            {
+                                quatf physics:localRot0 = (0, 0, 0, 1)
+                            }
+                        }
+                    }
+                    "d405_v2" {
+                        quatd xformOp:orient = (0.3420201433256688, 0, 0, 0.9396926207859083)
+
+                        over "hand_base"
+                        {
+                            over "AssemblerFixedJoint"
+                            {
+                                quatf physics:localRot0 = (0.34202015, 0, 0, 0.93969262)
+                            }
+                        }
+                    }
                 }
             }
         }

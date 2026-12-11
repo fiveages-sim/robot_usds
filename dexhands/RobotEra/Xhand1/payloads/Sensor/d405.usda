@@ -5,10 +5,10 @@
 Keeps Flange=default black print. Visual only. Brace mesh shared with L6.
 Brace is Z-up (disk in XY, no Rx90). D405 keeps the session CAD local
 at the cm hole, plus a 180° roll about the look axis so USB/lenses match the pocket.
-CAD brace (unmirrored) is used on Side=left; right is the Y-mirror (scale +1 on camera).
-Kit install lives ONLY inside mount variants (local xformOp:orient on d405_kit
-would beat the variant and pin both hands to +90): left Rz=+90, right Rz=-90.
+Aligned to L6: d405_kit mount Z-rotation left Rz=-90°, right Rz=+90° (authored inside
+mount variants only); CAD brace (unmirrored) on Side=right, Y-mirror brace_wrap on Side=left.
 Side payloads sticky-select mount.
+Brace material overridden to black plastic (base 0.01, metallic 0.05, roughness 1).
 Optical Camera: left_hand_camera / right_hand_camera (D405 FOV, look along mesh +X),
 authored under d405/optical_frame like Galbot Golf's Camera_Left/Right payloads: the
 sensor asset's own optical_frame/Camera is deactivated so each hand exposes exactly
@@ -42,23 +42,44 @@ def "Xhand1"
 
             variantSet "mount" = {
                 "left" {
-                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
-                    def "brace" (
-                        prepend payload = @../../../../LinkerHands/L6/payloads/Sensor/d405/brace.usd@
-                    )
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, -0.7071067811865475)
+                    def Xform "brace_wrap"
                     {
-                        quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, -1, 1)
                         double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def "brace" (
+                            prepend payload = @../../../../LinkerHands/L6/payloads/Sensor/d405/brace.usd@
+                        )
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
+                            over "Looks"
+                            {
+                                over "silver"
+                                {
+                                    over "silver"
+                                    {
+                                        color3f inputs:base_color_factor = (0.01, 0.01, 0.01)
+                                        float inputs:metallic_factor = 0.05
+                                        float inputs:roughness_factor = 1
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     def Xform "d405_mount"
                     {
-                        quatd xformOp:orient = (0.197727417367601, 0.39709536273687, -0.891890787876469, 0.0880338787916555)
+                        quatd xformOp:orient = (0.39709536273687, 0.197727417367601, -0.0880338787916553, 0.891890787876469)
                         double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0.13168, 0.051437, 0.090824)
+                        double3 xformOp:translate = (0.13168, -0.051437, 0.090824)
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
                         def "d405" (
@@ -99,32 +120,36 @@ def "Xhand1"
                     }
                 }
                 "right" {
-                    quatd xformOp:orient = (0.7071067811865476, 0, 0, -0.7071067811865475)
-
-                    def Xform "brace_wrap"
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+                    def "brace" (
+                        prepend payload = @../../../../LinkerHands/L6/payloads/Sensor/d405/brace.usd@
+                    )
                     {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, -1, 1)
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
                         double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
 
-                        def "brace" (
-                            prepend payload = @../../../../LinkerHands/L6/payloads/Sensor/d405/brace.usd@
-                        )
+                        over "Looks"
                         {
-                            quatf xformOp:orient = (1, 0, 0, 0)
-                            float3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+                            over "silver"
+                            {
+                                over "silver"
+                                {
+                                    color3f inputs:base_color_factor = (0.01, 0.01, 0.01)
+                                    float inputs:metallic_factor = 0.05
+                                    float inputs:roughness_factor = 1
+                                }
+                            }
                         }
                     }
 
                     def Xform "d405_mount"
                     {
-                        quatd xformOp:orient = (0.39709536273687, 0.197727417367601, -0.0880338787916553, 0.891890787876469)
+                        quatd xformOp:orient = (0.197727417367601, 0.39709536273687, -0.891890787876469, 0.0880338787916555)
                         double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0.13168, -0.051437, 0.090824)
+                        double3 xformOp:translate = (0.13168, 0.051437, 0.090824)
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
                         def "d405" (

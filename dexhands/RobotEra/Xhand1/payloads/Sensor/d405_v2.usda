@@ -1,0 +1,161 @@
+#usda 1.0
+(
+    defaultPrim = "Xhand1"
+    doc = """Sensor=d405_v2 — replace AG2F90 metal with CAD flange+brace (d405pad.usdc) and mount D405.
+Keeps Flange=default black print. Visual only.
+d405pad is Z-up via Rx(-90) then Rz(+130) inside d405_kit (translate=(0,0,-0.024144), orient=identity);
+Side=right Y-mirrors d405pad through d405pad_wrap (scale=(1,-1,1)). Side payloads sticky-select mount.
+D405 back face (X=-23mm) seats flush on d405pad camera plate, aligned to the 20mm M4 holes with
+USB-C (+Z_d405) facing inward toward the wrist (-e_holes, adjacent to the neck cable hole).
+d405pad robot-side M6 holes have a 40° angular offset relative to M6_CCS/link7; M6_CCS EE
+overlays rotate Xhand1 by ΔRz=-40° (left/default, Rz=+140°) / ΔRz=+40° (right, Rz=-140°) under Sensor=d405_v2.
+Optical Camera: left_hand_camera / right_hand_camera (D405 FOV, look along mesh +X),
+authored under d405/optical_frame; the sensor asset's own optical_frame/Camera is deactivated
+so each hand exposes exactly one camera prim.
+ROS publishing is a separate Xhand1 variant (ROS=enable); this layer stays visual.
+"""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Xhand1"
+{
+    over "hand_base"
+    {
+        over "ag2f90" (
+            active = false
+        )
+        {
+        }
+
+        def Xform "d405_kit" (
+            variants = {
+                string mount = "left"
+            }
+            prepend variantSets = ["mount"]
+        )
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, -0.024144)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            variantSet "mount" = {
+                "left" {
+                    def "d405pad" (
+                        prepend payload = @./d405pad.usdc@
+                    )
+                    {
+                        quatd xformOp:orient = (0.2988362387301199, -0.2988362387301198, -0.6408563820557884, 0.6408563820557887)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "d405_mount"
+                    {
+                        quatd xformOp:orient = (0.5530866794298279, 0.6259421364376146, -0.5372428892498672, 0.1168830390589509)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.05551414, 0.08014099, 0.01774669)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def "d405" (
+                            prepend payload = @../../../../../sensors/realsense/d405.usd@
+                        )
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            double xformOp:rotateX:unitsResolve = 90
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+                            over "optical_frame"
+                            {
+                                over "Camera" (
+                                    active = false
+                                )
+                                {
+                                }
+
+                                def Camera "left_hand_camera"
+                                {
+                                    float2 clippingRange = (0.01, 10000000)
+                                    float focalLength = 18.147562
+                                    float focusDistance = 400
+                                    float horizontalAperture = 34.44279
+                                    token projection = "perspective"
+                                    float verticalAperture = 20.11872
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+                "right" {
+                    def Xform "d405pad_wrap"
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, -1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def "d405pad" (
+                            prepend payload = @./d405pad.usdc@
+                        )
+                        {
+                            quatd xformOp:orient = (0.2988362387301199, -0.2988362387301198, -0.6408563820557884, 0.6408563820557887)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "d405_mount"
+                    {
+                        quatd xformOp:orient = (-0.5530866794298279, 0.6259421364376146, 0.5372428892498672, 0.1168830390589509)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.05551414, -0.08014099, 0.01774669)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def "d405" (
+                            prepend payload = @../../../../../sensors/realsense/d405.usd@
+                        )
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            double xformOp:rotateX:unitsResolve = 90
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+                            over "optical_frame"
+                            {
+                                over "Camera" (
+                                    active = false
+                                )
+                                {
+                                }
+
+                                def Camera "right_hand_camera"
+                                {
+                                    float2 clippingRange = (0.01, 10000000)
+                                    float focalLength = 18.147562
+                                    float focusDistance = 400
+                                    float horizontalAperture = 34.44279
+                                    token projection = "perspective"
+                                    float verticalAperture = 20.11872
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

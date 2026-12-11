@@ -7,6 +7,8 @@ Brace is Z-up (disk in XY, no Rx90). D405 keeps the session CAD local
 at the cm hole, plus a 180° roll about the look axis so USB/lenses match the pocket.
 CAD brace (unmirrored) is used on Side=right; left is the Y-mirror (scale +1 on camera).
 Side payloads sticky-select mount.
+Mount Z-rotation (authored inside mount variants): left Rz=-90°, right Rz=+90°.
+Brace material overridden to black plastic (base 0.01, metallic 0.05, roughness 1).
 Optical Camera: left_hand_camera / right_hand_camera (D405 FOV, look along mesh +X). No ROS2 graph.
 """
     metersPerUnit = 1
@@ -30,13 +32,13 @@ def "L6"
             prepend variantSets = ["mount"]
         )
         {
-            quatd xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (0, 0, -0.024383)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
             variantSet "mount" = {
                 "left" {
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, -0.7071067811865475)
                     def Xform "brace_wrap"
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -53,6 +55,19 @@ def "L6"
                             double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
                             double3 xformOp:translate = (0, 0, 0)
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
+                            over "Looks"
+                            {
+                                over "silver"
+                                {
+                                    over "silver"
+                                    {
+                                        color3f inputs:base_color_factor = (0.01, 0.01, 0.01)
+                                        float inputs:metallic_factor = 0.05
+                                        float inputs:roughness_factor = 1
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -90,6 +105,7 @@ def "L6"
                     }
                 }
                 "right" {
+                    quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
                     def "brace" (
                         prepend payload = @./d405/brace.usd@
                     )
@@ -99,6 +115,19 @@ def "L6"
                         double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
                         double3 xformOp:translate = (0, 0, 0)
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
+                        over "Looks"
+                        {
+                            over "silver"
+                            {
+                                over "silver"
+                                {
+                                    color3f inputs:base_color_factor = (0.01, 0.01, 0.01)
+                                    float inputs:metallic_factor = 0.05
+                                    float inputs:roughness_factor = 1
+                                }
+                            }
+                        }
                     }
 
                     def Xform "d405_mount"
