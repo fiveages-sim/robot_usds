@@ -25,6 +25,18 @@ over "G2"
         }
     )
     {
+        over "Graph"
+        {
+            over "ROS_Odometry"
+            {
+                # Match ROS_Clock/ReadSimTime (resetOnStop=1) so /odom and /tf share
+                # the sim-time axis with /clock only when ROS=fiveages.
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+            }
+        }
     }
 
     def Scope "Graph"
