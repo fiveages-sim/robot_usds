@@ -3,9 +3,43 @@
     defaultPrim = "G2"
     metersPerUnit = 1
     upAxis = "Z"
+    doc = """Head camera for Agibot G2 (mounted under head_link3):
+- head_camera: Orbbec Gemini 335Lg (mesh + wide RGB Camera, H94° x V68°) on the head_link3.012 25° downward mount plate.
+
+The mount frame in base.usda follows ROS optical (+Z forward, +Y down); quatd (0, 1, 0, 0) = Rx(180°) converts to USD Camera (-Z forward, +Y up).
+"""
 )
 
 def Xform "G2"
 {
-}
+    over "head_link3"
+    {
+        over "head_camera"
+        {
+            def "orbbec_335Lg" (
+                prepend payload = @../../../../../sensors/orbbec/335Lg.usd@
+            )
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double xformOp:rotateX:unitsResolve = 0
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+            }
 
+            def Camera "head_camera"
+            {
+                float2 clippingRange = (0.05, 30)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 38.92176
+                token projection = "perspective"
+                float verticalAperture = 24.48137
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+}
