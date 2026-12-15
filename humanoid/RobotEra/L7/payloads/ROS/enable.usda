@@ -188,8 +188,8 @@ def Xform "L7"
             }
         }
 
-        # RGB publisher for /L7/L7_Upper/neck_pitch_link/stereo_link/Camera.
-        # Camera is authored only by L7_Upper Sensor=sensors. CameraGate skips
+        # RGB publisher for /L7/L7_Upper/neck_pitch_link/stereo_link/head_camera.
+        # head_camera is authored only by L7_Upper Sensor=sensors. CameraGate skips
         # the render product when that prim is absent, so Sensor=none does not
         # error this graph or the sibling joint-state graph.
         def OmniGraph "ROS_Camera"
@@ -232,7 +232,7 @@ def Xform "L7"
                 custom string inputs:script = """import omni.graph.core as og
 import omni.usd
 
-CAMERA_PATH = "/L7/L7_Upper/neck_pitch_link/stereo_link/Camera"
+CAMERA_PATH = "/L7/L7_Upper/neck_pitch_link/stereo_link/head_camera"
 
 def _camera_ready():
     stage = omni.usd.get_context().get_stage()
@@ -257,7 +257,7 @@ def compute(db):
                 prepend apiSchemas = ["NodeGraphNodeAPI"]
             )
             {
-                custom rel inputs:cameraPrim = </L7/L7_Upper/neck_pitch_link/stereo_link/Camera> (
+                custom rel inputs:cameraPrim = </L7/L7_Upper/neck_pitch_link/stereo_link/head_camera> (
                     customData = {
                         dictionary omni = {
                             dictionary graph = {
