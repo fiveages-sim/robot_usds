@@ -23,6 +23,52 @@ def Xform "robotera_l7"
                     uniform token[] xformOpOrder = ["xformOp:transform"]
                 }
             }
+
+            # Livox MID-360 RTX Lidar (挂在 lidar_link 下，自动继承头部倒装姿态)
+            # 真实硬件规格：360° 水平 × (-7° ~ +52°) 垂直 FOV、10 Hz、200,000 pts/s（32 通道 × 6250 Hz）、
+            # 量程 0.1 ~ 70 m（10% 反射率 40 m）、测距精度 0.02 m、角度精度 0.15°。
+            def OmniLidar "mid360_lidar" (
+                prepend apiSchemas = ["OmniSensorGenericLidarCoreAPI"]
+            )
+            {
+                bool omni:sensor:Core:accumulateOutputs = 1
+                float omni:sensor:Core:avgPowerW = 0.004
+                float omni:sensor:Core:azimuthErrorMean = 0
+                float omni:sensor:Core:azimuthErrorStd = 0.15
+                float omni:sensor:Core:elevationErrorMean = 0
+                float omni:sensor:Core:elevationErrorStd = 0.15
+                float[] omni:sensor:Core:emitterState:s001:azimuthDeg = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                uint[] omni:sensor:Core:emitterState:s001:channelId = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+                float[] omni:sensor:Core:emitterState:s001:distanceCorrectionM = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:elevationDeg = [-7, -5.097, -3.194, -1.29, 0.613, 2.516, 4.419, 6.323, 8.226, 10.129, 12.032, 13.935, 15.839, 17.742, 19.645, 21.548, 23.452, 25.355, 27.258, 29.161, 31.065, 32.968, 34.871, 36.774, 38.677, 40.581, 42.484, 44.387, 46.29, 48.194, 50.097, 52]
+                uint[] omni:sensor:Core:emitterState:s001:fireTimeNs = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:focalDistM = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:focalSlope = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:horOffsetM = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:reportRateDiv = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float[] omni:sensor:Core:emitterState:s001:vertOffsetM = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                float omni:sensor:Core:farRangeM = 70
+                token omni:sensor:Core:intensityMappingType = "LINEAR"
+                token omni:sensor:Core:intensityProcessing = "NORMALIZATION"
+                uint omni:sensor:Core:maxReturns = 1
+                float omni:sensor:Core:minReflectance = 0.1
+                float omni:sensor:Core:nearRangeM = 0.1
+                uint omni:sensor:Core:numberOfChannels = 32
+                uint omni:sensor:Core:numberOfEmitters = 32
+                uint omni:sensor:Core:pulseTimeNs = 5
+                float omni:sensor:Core:rangeAccuracyM = 0.02
+                float omni:sensor:Core:rangeResolutionM = 0.01
+                token omni:sensor:Core:rayType = "IDEALIZED"
+                uint omni:sensor:Core:reportRateBaseHz = 6250
+                token omni:sensor:Core:rotationDirection = "CCW"
+                uint omni:sensor:Core:scanRateBaseHz = 10
+                token omni:sensor:Core:scanType = "ROTARY"
+                string omni:sensor:modelName = "Livox_MID360"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
         }
 
         over "stereo_link"
