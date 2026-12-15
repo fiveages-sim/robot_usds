@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Full L7 humanoid with upper body, lower body, and dual Xhand1 hands."
+)
+
+def Xform "World"
+{
+    def "L7" (
+        prepend payload = @../L7.usda@
+        variants = {
+            string Physics = "physx"
+            string ROS = "none"
+            string Sensor = "none"
+            string Upper = "upper"
+            string Lower = "lower"
+            string EE_Left = "xhand1"
+            string EE_Right = "xhand1"
+            string Robot = "none"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0.91554)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "default_environment" (
+        prepend payload = @../../../../../environment/fiveages_env/background/Grid/default_environment.usd@
+    )
+    {
+    }
+}

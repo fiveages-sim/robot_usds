@@ -46,6 +46,143 @@ def Xform "L7" (
     prepend variantSets = ["Physics", "ROS", "Sensor", "Upper", "Lower", "EE_Left", "EE_Right", "Robot"]
 )
 {
+    over "Graph"
+    {
+        over "ROS_Clock"
+        {
+            int2 fileFormatVersion = (1, 9)
+
+            over "Tick"
+            {
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom double outputs:time
+            }
+
+            over "ReadSimTime"
+            {
+                custom uint64 inputs:referenceTimeDenominator
+                custom int64 inputs:referenceTimeNumerator
+                custom bool inputs:resetOnStop
+            }
+
+            over "PublishClock"
+            {
+                custom string inputs:nodeNamespace
+                custom string inputs:qosProfile
+                custom uint64 inputs:queueSize
+            }
+
+            over "Context"
+            {
+                custom uchar inputs:domain_id = 0
+            }
+        }
+
+        over "ROS_JointStates"
+        {
+            int2 fileFormatVersion = (1, 9)
+
+            over "Tick"
+            {
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom double outputs:time
+            }
+
+            over "ReadSimTime"
+            {
+                custom uint64 inputs:referenceTimeDenominator
+                custom int64 inputs:referenceTimeNumerator
+                custom bool inputs:resetOnStop
+            }
+
+            over "ReadJointState"
+            {
+                custom rel inputs:prim (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+            }
+
+            over "PublishJointState"
+            {
+                custom string inputs:nodeNamespace
+                custom string inputs:qosProfile
+                custom uint64 inputs:queueSize
+                custom rel inputs:targetPrim (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+            }
+
+            over "ArticulationController"
+            {
+                custom double[] inputs:effortCommand
+                custom int[] inputs:jointIndices
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+            }
+
+            over "SubscribeJointState"
+            {
+                custom string inputs:nodeNamespace
+                custom string inputs:qosProfile
+                custom uint64 inputs:queueSize
+                custom double[] outputs:effortCommand
+                custom double outputs:timeStamp
+                custom double[] outputs:velocityCommand
+            }
+
+            over "Context" (
+                prepend apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                custom uchar inputs:domain_id = 0
+                uniform float2 ui:nodegraph:node:pos = (-969.17065, 173.12541)
+            }
+        }
+
+        over "ROS_Camera"
+        {
+            over "CameraGate"
+            {
+                custom token inputs:scriptPath
+                custom bool state:omni_initialized
+            }
+        }
+
+        over "ROS_Control"
+        {
+            over "ROS2ControlLaunch"
+            {
+                custom string inputs:arms
+                custom token inputs:mode (
+                    allowedTokens = ["demo", "split_body", "full_body"]
+                )
+                custom bool state:configured
+            }
+        }
+    }
     variantSet "Physics" = {
         "physx" (
             prepend payload = @./payloads/Physics/physx.usda@
@@ -106,6 +243,11 @@ def Xform "L7" (
     variantSet "ROS" = {
         "enable" (
             prepend payload = @./payloads/ROS/enable.usda@
+        ) {
+
+        }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
         ) {
 
         }
