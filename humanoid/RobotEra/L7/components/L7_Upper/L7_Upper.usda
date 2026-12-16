@@ -219,10 +219,11 @@ def PhysicsScene "PhysicsScene" (
 def Xform "L7_Upper" (
     prepend references = @./payloads/base.usda@
     variants = {
+        string Camera = "camera"
+        string Lidar = "lidar"
         string Robot = "none"
-        string Sensor = "sensors"
     }
-    append variantSets = ["Physics", "Sensor", "Robot"]
+    append variantSets = ["Physics", "Camera", "Lidar", "Robot"]
 )
 {
     variantSet "Physics" = {
@@ -242,12 +243,22 @@ def Xform "L7_Upper" (
 
         }
     }
-    variantSet "Sensor" = {
+    variantSet "Camera" = {
         "none" {
 
         }
-        "sensors" (
-            prepend payload = @./payloads/Sensor/sensors.usda@
+        "camera" (
+            prepend payload = @./payloads/Sensor/camera.usda@
+        ) {
+
+        }
+    }
+    variantSet "Lidar" = {
+        "none" {
+
+        }
+        "lidar" (
+            prepend payload = @./payloads/Sensor/lidar.usda@
         ) {
 
         }

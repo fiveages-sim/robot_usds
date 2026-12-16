@@ -9,7 +9,8 @@ G1-style **2-part** humanoid USD: `L7_Upper` + `L7_Lower`, hands via **EE payloa
 | `Upper` | `upper` | waist + torso + neck + dual arms |
 | `Lower` | `none` | `lower` adds both legs and releases the fixed upper-body root |
 | `EE_Left` / `EE_Right` | `none` | `xhand1` attaches the shared left/right hand; `none` omits that hand |
-| `Sensor` | `none` | `sensors` loads the D455/MID360 housings and RGB camera |
+| `Camera` | `none` | `camera` loads the D455 housing and RGB `head_camera` |
+| `Lidar` | `none` | `lidar` loads the MID360 housing and Livox MID-360 `mid360_lidar` |
 | `Physics` | `physx` | PhysX for the assembly |
 | `ROS` | `none` | `enable` loads the clock, joint-state/command and camera bridge |
 | `Robot` | `none` | Existing `none` selection |
