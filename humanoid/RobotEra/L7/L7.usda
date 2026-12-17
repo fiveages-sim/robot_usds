@@ -34,16 +34,17 @@
 def Xform "L7" (
     prepend references = @./payloads/base.usda@
     variants = {
+        string Camera = "none"
         string EE_Left = "none"
         string EE_Right = "none"
+        string Lidar = "none"
         string Lower = "none"
         string Physics = "physx"
         string ROS = "none"
         string Robot = "none"
-        string Sensor = "none"
         string Upper = "upper"
     }
-    prepend variantSets = ["Physics", "ROS", "Sensor", "Upper", "Lower", "EE_Left", "EE_Right", "Robot"]
+    prepend variantSets = ["Physics", "ROS", "Camera", "Lidar", "Upper", "Lower", "EE_Left", "EE_Right", "Robot"]
 )
 {
     over "Graph"
@@ -257,16 +258,33 @@ def Xform "L7" (
 
         }
     }
-    variantSet "Sensor" = {
+    variantSet "Camera" = {
         "none" (
             prepend payload = @./payloads/Sensor/none.usda@
         ) {
 
         }
-        "sensors" {
+        "camera" {
             over "L7_Upper" (
                 variants = {
-                    string Sensor = "sensors"
+                    string Camera = "camera"
+                }
+            )
+            {
+            }
+
+        }
+    }
+    variantSet "Lidar" = {
+        "none" (
+            prepend payload = @./payloads/Sensor/none.usda@
+        ) {
+
+        }
+        "lidar" {
+            over "L7_Upper" (
+                variants = {
+                    string Lidar = "lidar"
                 }
             )
             {
