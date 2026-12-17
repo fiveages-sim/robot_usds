@@ -3,10 +3,12 @@
     defaultPrim = "G2"
     metersPerUnit = 1
     upAxis = "Z"
-    doc = """Head camera for Agibot G2 (mounted under head_link3):
+    doc = """Head cameras for Agibot G2 (mounted under head_link3):
 - head_camera: Orbbec Gemini 335Lg (mesh + wide RGB Camera, H94° x V68°) on the head_link3.012 25° downward mount plate.
+- head_camera_fl / head_camera_fr: AstraS56 stereo camera behind head_link3.006 mouth lens cover (16.543° downward; origin aligns with left eye, right eye at +60 mm along +X).
+- head_camera_l / head_camera_r / head_camera_back: three M3A surround cameras aligned to the split lens domes and bezels in head3.glb.
 
-The mount frame in base.usda follows ROS optical (+Z forward, +Y down); quatd (0, 1, 0, 0) = Rx(180°) converts to USD Camera (-Z forward, +Y up).
+The mount frames follow ROS optical (+Z forward, +Y down); quatd (0, 1, 0, 0) = Rx(180°) converts to USD Camera (-Z forward, +Y up).
 """
 )
 
@@ -35,6 +37,160 @@ def Xform "G2"
                 float horizontalAperture = 38.92176
                 token projection = "perspective"
                 float verticalAperture = 24.48137
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "head_camera_fl"
+        {
+            quatd xformOp:orient = (0.422865656486, -0.566731538354, 0.566731538354, -0.422865656486)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.08655, 0.03, -0.04065)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "AstraS56" (
+                prepend payload = @../../../../../sensors/sensing/AstraS56.usd@
+            )
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double xformOp:rotateX:unitsResolve = 0
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+            }
+
+            def Camera "head_camera_fl"
+            {
+                float2 clippingRange = (0.05, 10)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 20.955
+                token projection = "perspective"
+                float verticalAperture = 15.71625
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "head_camera_fr"
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.06, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Camera "head_camera_fr"
+                {
+                    float2 clippingRange = (0.05, 10)
+                    float focalLength = 18.147562
+                    float focusDistance = 1
+                    float horizontalAperture = 20.955
+                    token projection = "perspective"
+                    float verticalAperture = 15.71625
+                    quatd xformOp:orient = (0, 1, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+
+        def Xform "head_camera_l"
+        {
+            quatd xformOp:orient = (0.644187930585, -0.757972192924, 0.078080283012, -0.066359130852)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.04715, 0.07982, 0.00125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "M3A" (
+                prepend payload = @../../../../../sensors/sensing/M3A.usd@
+            )
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double xformOp:rotateX:unitsResolve = 0
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+            }
+
+            def Camera "head_camera_l"
+            {
+                float2 clippingRange = (0.05, 10)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 20.955
+                token projection = "perspective"
+                float verticalAperture = 15.71625
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "head_camera_r"
+        {
+            quatd xformOp:orient = (0.066359985558, -0.078081288685, 0.757972089327, -0.644187842539)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.04715, -0.07982, 0.00125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "M3A" (
+                prepend payload = @../../../../../sensors/sensing/M3A.usd@
+            )
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double xformOp:rotateX:unitsResolve = 0
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+            }
+
+            def Camera "head_camera_r"
+            {
+                float2 clippingRange = (0.05, 10)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 20.955
+                token projection = "perspective"
+                float verticalAperture = 15.71625
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "head_camera_back"
+        {
+            quatd xformOp:orient = (0.456879350633, -0.539686259752, -0.539686259752, 0.456879350633)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.08401, 0, 0.07529)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def "M3A" (
+                prepend payload = @../../../../../sensors/sensing/M3A.usd@
+            )
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double xformOp:rotateX:unitsResolve = 0
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+            }
+
+            def Camera "head_camera_back"
+            {
+                float2 clippingRange = (0.05, 10)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 20.955
+                token projection = "perspective"
+                float verticalAperture = 15.71625
                 quatd xformOp:orient = (0, 1, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
