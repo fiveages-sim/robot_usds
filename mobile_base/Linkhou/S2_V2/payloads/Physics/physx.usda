@@ -21,62 +21,62 @@ def "S2_V2"
 
     over "joints"
     {
+        # 转向舵机：8 rad/s (458.3662 deg/s)，高于 SwerveController steerSlew=6.283 rad/s，避免 PhysX 截断转向速率。
         over "fl_steer_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 359.81747
+            float physxJoint:maxJointVelocity = 458.3662
         }
 
-        # 车轮：与运控侧 URDF 对齐（velocity limit = 10 rad/s → 572.9578 deg/s）。
-        # 原来是 inf，相当于不限制，和规划器/底盘控制器的假设不一致。
+        # 车轮：25 rad/s (1432.3945 deg/s，r=0.07m → 1.75 m/s)，覆盖 Nav2 0.80 m/s 巡航叠加 1.3 rad/s 转向的外轮合成需求 (~20.6 rad/s)。
         over "fl_wheel_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 572.9578
+            float physxJoint:maxJointVelocity = 1432.3945
         }
 
         over "fr_steer_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 359.81747
+            float physxJoint:maxJointVelocity = 458.3662
         }
 
         over "fr_wheel_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 572.9578
+            float physxJoint:maxJointVelocity = 1432.3945
         }
 
         over "rl_steer_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 359.81747
+            float physxJoint:maxJointVelocity = 458.3662
         }
 
         over "rl_wheel_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 572.9578
+            float physxJoint:maxJointVelocity = 1432.3945
         }
 
         over "rr_steer_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 359.81747
+            float physxJoint:maxJointVelocity = 458.3662
         }
 
         over "rr_wheel_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:maxJointVelocity = 572.9578
+            float physxJoint:maxJointVelocity = 1432.3945
         }
     }
 }
