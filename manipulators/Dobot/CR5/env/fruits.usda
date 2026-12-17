@@ -55,6 +55,7 @@ def Xform "World"
         prepend payload = @../CR5.usda@
         variants = {
             string EE = "AG2F90-C"
+            string ROS = "ros2"
         }
     )
     {
@@ -75,6 +76,42 @@ def Xform "World"
                 over "ArticulationController"
                 {
                     custom rel inputs:targetPrim = </World/CR5/root_joint>
+                }
+            }
+
+            over "ROS_Control"
+            {
+                over "ROS2ControlLaunch"
+                {
+                    custom string inputs:arms
+                    custom bool inputs:enableArmsTargetManager
+                    custom string inputs:infoFile
+                    custom token inputs:mode (
+                        allowedTokens = ["demo", "split_body", "full_body"]
+                    )
+                    custom bool state:configured
+                }
+            }
+
+            over "ROS_Clock"
+            {
+                over "ReadSimTime"
+                {
+                    custom uint64 inputs:referenceTimeDenominator
+                    custom int64 inputs:referenceTimeNumerator
+                }
+
+                over "OnPhysicsStep"
+                {
+                    custom double outputs:deltaSystemTime
+                }
+
+                over "PublishClock"
+                {
+                    custom string inputs:nodeNamespace
+                    custom string inputs:qosProfile
+                    custom uint64 inputs:queueSize
+                    custom string inputs:topicName
                 }
             }
         }
@@ -115,7 +152,9 @@ def Xform "World"
         prepend payload = @../../../../../environment/fiveages_env/tasks/table_optical/fruits.usda@
     )
     {
-        over "apple"
+        over "apple" (
+            prepend payload = @https://assets.simready.cn/Assets/Isaac/6.1/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+        )
         {
             over "Geometry"
             {
@@ -127,7 +166,9 @@ def Xform "World"
             }
         }
 
-        over "lime"
+        over "lime" (
+            prepend payload = @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Lime_A02/sm_food_produce_lime_a02_01.usd@
+        )
         {
             over "Geometry"
             {
@@ -145,6 +186,64 @@ def Xform "World"
                 }
             }
         }
+
+        over "empty"
+        {
+            over "Graph"
+            {
+                over "ROS_Camera"
+                {
+                    over "DepthPublish"
+                    {
+                        custom token inputs:type (
+                            allowedTokens = ["rgb", "rgb_h264", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d", "rgb_hevc"]
+                        )
+                    }
+
+                    over "RGBPublish"
+                    {
+                        custom token inputs:type (
+                            allowedTokens = ["rgb", "rgb_h264", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d", "rgb_hevc"]
+                        )
+                    }
+                }
+            }
+
+            over "global_camera" (
+                prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+            )
+            {
+            }
+        }
+
+        over "strawberry" (
+            prepend payload = @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Strawberry_A01/sm_food_produce_strawberry_a01_01.usd@
+        )
+        {
+            over "Grasp"
+            {
+                over "grasp_identifier"
+                {
+                    over "grasp_identifier_curve" (
+                        prepend apiSchemas = ["OmniSceneVisualizationAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        over "pear" (
+            prepend payload = @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Pear_A01/sm_food_produce_pear_a01_01.usd@
+        )
+        {
+        }
+
+        over "banana" (
+            prepend payload = @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Banana_A01/sm_food_produce_banana_a01_01.usd@
+        )
+        {
+        }
     }
 }
 
@@ -161,7 +260,7 @@ def "Render" (
         )
         {
             def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
-                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1", "OmniRtxSettingsParticleFieldAPI_1"]
                 hide_in_stage_window = true
                 no_delete = true
             )
@@ -200,7 +299,7 @@ def "Render" (
                 uint omni:rtx:viewTile:limit = 4294967295
                 rel orderedVars = </Render/Vars/LdrColor>
                 custom bool overrideClipRange = 0
-                uniform int2 resolution = (949, 553)
+                uniform int2 resolution = (1122, 907)
             }
 
             def RenderProduct "Replicator" (
@@ -988,7 +1087,7 @@ def "Render" (
             }
 
             def RenderProduct "Replicator_36" (
-                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1", "OmniRtxSettingsParticleFieldAPI_1"]
                 hide_in_stage_window = true
                 no_delete = true
             )
@@ -1065,13 +1164,6 @@ def "Render" (
 
     over "PostProcess"
     {
-        over "SDGPipeline"
-        {
-            over "DispatchSync"
-            {
-                custom int2[] inputs:simTimesToWrite = [(1481, 10), (2222, 15), (889, 6), (741, 5), (4447, 30), (2224, 15), (1483, 10), (445, 3), (4451, 30), (742, 5)]
-            }
-        }
     }
 }
 
@@ -1183,7 +1275,7 @@ over "OmniverseKit_Top" (
 
 def PhysicsScene "PhysicsScene" (
     delete apiSchemas = ["PhysxSceneAPI", "MjcSceneAPI", "NewtonXpbdSceneAPI"]
-    prepend apiSchemas = ["NewtonSceneAPI", "MaterialBindingAPI", "MjcSceneAPI", "PhysxSceneAPI"]
+    prepend apiSchemas = ["NewtonSceneAPI", "MaterialBindingAPI", "PhysxSceneAPI"]
 )
 {
     rel material:binding:physics = </World/CR5/Link6/tcp/EE/left_up_link/left_Pad_link/pad_link/Looks/PhysicsMaterial> (
