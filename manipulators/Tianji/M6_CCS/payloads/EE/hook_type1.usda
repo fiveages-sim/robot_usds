@@ -2,7 +2,8 @@
 (
     defaultPrim = "M6_CCS"
     doc = """EE=hook_type1 default mount.
-TF from LinkReal: rotateZYX=(0,0,-180); Sz baked into hook.usdc.
+Play-safe identity weld tcp -> gripper_base (flange Rz(180) lives on non-RB
+visual + collision children inside Hook_type1.usda; Sz baked into hook.usdc).
 Jointless fixed hook — only AssemblerFixedJoint to gripper_base.
 """
 )
@@ -20,13 +21,14 @@ def Xform "M6_CCS"
                 }
             )
             {
-                double3 xformOp:translate = (0, 0, 0)
-                double3 xformOp:rotateZYX = (0, 0, -180)
+                quatd xformOp:orient = (1, 0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
                 over "root_joint" (
                     active = false
+                    delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
                 )
                 {
                 }

@@ -5,8 +5,11 @@
 
 Geometry: payloads/hook.usdc. Single rigid body on gripper_base.
 No finger DOFs / virtual ROS joints.
+Flange Rz(180) lives on non-RB visual + collision children of gripper_base so
+arm mounts use a Play-safe identity weld (tcp -> gripper_base) and hook_tcp
+aligns directly with link7/tcp.
 
-Mount: M6_CCS EE=hook_type1 under link7/tcp.
+Mount: M6_CCS / M20S_CCS / ART7 EE=hook_type1 under link7/tcp.
 """
     metersPerUnit = 1
     upAxis = "Z"
@@ -26,6 +29,10 @@ def Xform "Hook_type1" (
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
     variantSet "Physics" = {
+        "mujoco" (
+            prepend payload = @./payloads/Physics/mujoco.usda@
+        ) {
+        }
         "none" (
             prepend payload = @./payloads/Physics/none.usda@
         ) {
@@ -64,6 +71,8 @@ def Xform "Hook_type1" (
 
         over "领世夹爪二_2"
         {
+            float3 xformOp:rotateXYZ = (0, 0, 180)
+
             over "Mesh_953_002" (
                 delete apiSchemas = [
                     "PhysicsCollisionAPI",
@@ -80,7 +89,17 @@ def Xform "Hook_type1" (
 
         over "collision"
         {
+            uniform token purpose = "guide"
             token visibility = "invisible"
+            quatd xformOp:orient = (0, 0, 0, 1)
         }
+    }
+
+    def Xform "hook_tcp"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.031, 0, 0.142)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
     }
 }

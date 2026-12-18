@@ -1,7 +1,7 @@
 #usda 1.0
 (
     defaultPrim = "RG75"
-    doc = """Pad=heavy_type6 — Track C + nested arm (Siemens 2026-04 POC gripper pad v2).
+    doc = """Pad=heavy_type6 — Track C2 + nested arm (Siemens 2026-04 POC gripper pad v2).
 
 Two tip USDC (from right_* canonical; L/R arm via overs):
   down.usdc ← right_down  → left_finger  (pad_left)
@@ -12,10 +12,17 @@ Mapping:
     left_finger  → down.usdc (as authored)
     right_finger → up.usdc   (as authored)
   arm=left:
-    left_finger  → down.usdc + overs (was left_down)
-    right_finger → up.usdc   + overs (was left_up)
+    left_finger  → down.usdc + visual Sx=-1 + SO(3) X-mirrored collision_boxes
+    right_finger → up.usdc   + visual Sx=-1 + SO(3) X-mirrored collision_boxes
 
-Visual/collision scales baked to (1,1,1). Mount identity.
+Collision (Track C2 analytic def Cube, all scales > 0, det > 0):
+  Preserves BOTH the vertical box1 grip pocket (X in [-61.5, -38.0] mm with 4.5 mm tip hook)
+  AND the 20-deg diagonal black_box handle slot (4.0 mm deep on pad_left, 2.0 mm deep on pad_right).
+
+Alignment frames (under left_finger/left_finger_pad/pad_left, auto-switched by Side arm=left|right):
+  pad_tcp  — vertical box1 pocket midpoint (aligned to 25-deg jaw plane, +Z = jaw normal).
+  slot_tcp — 20-deg diagonal handle slot midpoint (+X along slot, +Y across width, +Z = jaw normal).
+
 Side sticky: pad_left / pad_right. type1-like (both tips on fingers).
 """
     metersPerUnit = 1
@@ -89,7 +96,6 @@ def "RG75"
                             }
                         }
 
-                        # was left_down: collision Rx180 + parent S=-0.001 → negate baked cube translates
                         over "collision" (
                             active = false
                         )
@@ -100,7 +106,7 @@ def "RG75"
                         {
                             token visibility = "invisible"
 
-                            def Cube "Cube_base" (
+                            def Cube "Cube_base_mount" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -109,9 +115,39 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.00075, -0.005725, 0.007)
+                                double3 xformOp:translate = (0.00075, -0.005725, -0.00875)
                                 quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (0.0205, 0.02199, 0.06)
+                                double3 xformOp:scale = (0.0205, 0.02199, 0.0285)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_base_plate_0" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.00075, -0.00376951747, 0.0175895309)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0205, 0.0057, 0.0306969238)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_base_plate_1" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.00075, -0.00118654028, 0.00928646408)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0205, 0.006, 0.0178298822)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
@@ -130,7 +166,7 @@ def "RG75"
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_0" (
+                            def Cube "Cube_arm_back_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -139,13 +175,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0245, -0.012196929, 0.007)
+                                double3 xformOp:translate = (0.0245, -0.00970902694, 0.00485221172)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.007435, 0.066202675)
+                                double3 xformOp:scale = (0.027, 0.0057, 0.0588050772)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_1" (
+                            def Cube "Cube_arm_back_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -154,13 +190,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0245, -0.0039933147, 0.007)
+                                double3 xformOp:translate = (0.0245, -0.00653483935, -0.00218300029)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.007435, 0.066202675)
+                                double3 xformOp:scale = (0.027, 0.006, 0.0431401897)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_0" (
+                            def Cube "Cube_grip_back_in_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -169,13 +205,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.04975, -0.0088867957, 0.007)
+                                double3 xformOp:translate = (0.045, -0.00974351421, 0.0051923388)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0235, 0.005435, 0.066202675)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0597188623)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_1" (
+                            def Cube "Cube_grip_back_in_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -184,13 +220,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.04975, -0.0028899367, 0.007)
+                                double3 xformOp:translate = (0.045, -0.00679197828, -0.00113725044)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0235, 0.005435, 0.066202675)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0457510043)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_tip_lip_0" (
+                            def Cube "Cube_grip_back_out_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -199,13 +235,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.06375, -0.013106229, 0.00505)
+                                double3 xformOp:translate = (0.059, -0.00979581347, 0.00508018268)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0045, 0.007435, 0.061899501)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0594713611)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_tip_lip_1" (
+                            def Cube "Cube_grip_back_out_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -214,11 +250,117 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.06375, -0.0049026146, 0.00505)
+                                double3 xformOp:translate = (0.059, -0.00679197828, -0.00113725044)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0045, 0.007435, 0.061899501)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0457510043)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
+
+                            def Cube "Cube_tip_lower" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.06375, -0.0236885194, -0.013650829)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0045, 0.004, 0.0187661071)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_tip_upper" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.06375, -0.00545970333, 0.0254409933)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0045, 0.004, 0.0149)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.0137898993, -0.0140388548, 0.00704294364)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, 0.1695320225, -0.0375843445353)
+                                double3 xformOp:scale = (0.044, 0.004, 0.01)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.0245, -0.0216176899, -0.00920992084)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.027, 0.004, 0.0285661071)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.0269405554, -0.00203610296, 0.032782928)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, 0.1695320225, -0.0375843445353)
+                                double3 xformOp:scale = (0.02, 0.004, 0.0055)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.031, -0.0010644734, 0.0348665943)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.014, 0.004, 0.0073)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "pad_tcp"
+                        {
+                            double3 xformOp:translate = (0.051035, -0.00414100012, 0.0171499973)
+                            quatd xformOp:orient = (0, 0, -0.537299608347, 0.843391445813)
+                            double3 xformOp:scale = (1, 1, 1)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "slot_tcp"
+                        {
+                            double3 xformOp:translate = (0.050035, -0.00562100012, 0.0137999973)
+                            quatd xformOp:orient = (0.146453387625, 0.0933010978506, -0.52913681999, 0.830578434661)
+                            double3 xformOp:scale = (1, 1, 1)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                         }
                     }
                     "right" (
@@ -252,7 +394,7 @@ def "RG75"
                         {
                             token visibility = "invisible"
 
-                            def Cube "Cube_base" (
+                            def Cube "Cube_base_mount" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -261,9 +403,39 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.00075, -0.005725, 0.007)
+                                double3 xformOp:translate = (-0.00075, -0.005725, -0.00875)
                                 quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (0.0205, 0.02199, 0.06)
+                                double3 xformOp:scale = (0.0205, 0.02199, 0.0285)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_base_plate_0" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.00075, -0.00376951747, 0.0175895309)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0205, 0.0057, 0.0306969238)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_base_plate_1" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.00075, -0.00118654028, 0.00928646408)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0205, 0.006, 0.0178298822)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
@@ -282,7 +454,7 @@ def "RG75"
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_0" (
+                            def Cube "Cube_arm_back_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -291,13 +463,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0245, -0.012196929, 0.007)
+                                double3 xformOp:translate = (-0.0245, -0.00970902694, 0.00485221172)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.007435, 0.066202675)
+                                double3 xformOp:scale = (0.027, 0.0057, 0.0588050772)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_1" (
+                            def Cube "Cube_arm_back_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -306,13 +478,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0245, -0.0039933147, 0.007)
+                                double3 xformOp:translate = (-0.0245, -0.00653483935, -0.00218300029)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.007435, 0.066202675)
+                                double3 xformOp:scale = (0.027, 0.006, 0.0431401897)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_0" (
+                            def Cube "Cube_grip_back_in_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -321,13 +493,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.04975, -0.0088867957, 0.007)
+                                double3 xformOp:translate = (-0.045, -0.00974351421, 0.0051923388)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0235, 0.005435, 0.066202675)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0597188623)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_1" (
+                            def Cube "Cube_grip_back_in_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -336,13 +508,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.04975, -0.0028899367, 0.007)
+                                double3 xformOp:translate = (-0.045, -0.00679197828, -0.00113725044)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0235, 0.005435, 0.066202675)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0457510043)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_tip_lip_0" (
+                            def Cube "Cube_grip_back_out_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -351,13 +523,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.06375, -0.013106229, 0.00505)
+                                double3 xformOp:translate = (-0.059, -0.00979581347, 0.00508018268)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0045, 0.007435, 0.061899501)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0594713611)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_tip_lip_1" (
+                            def Cube "Cube_grip_back_out_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -366,11 +538,117 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.06375, -0.0049026146, 0.00505)
+                                double3 xformOp:translate = (-0.059, -0.00679197828, -0.00113725044)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0045, 0.007435, 0.061899501)
+                                double3 xformOp:scale = (0.014, 0.00535, 0.0457510043)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
+
+                            def Cube "Cube_tip_lower" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.06375, -0.0236885194, -0.013650829)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0045, 0.004, 0.0187661071)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_tip_upper" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.06375, -0.00545970333, 0.0254409933)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.0045, 0.004, 0.0149)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.0137898993, -0.0140388548, 0.00704294364)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, -0.1695320225, 0.0375843445353)
+                                double3 xformOp:scale = (0.044, 0.004, 0.01)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.0245, -0.0216176899, -0.00920992084)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.027, 0.004, 0.0285661071)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.0269405554, -0.00203610296, 0.032782928)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, -0.1695320225, 0.0375843445353)
+                                double3 xformOp:scale = (0.02, 0.004, 0.0055)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.031, -0.0010644734, 0.0348665943)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.014, 0.004, 0.0073)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "pad_tcp"
+                        {
+                            double3 xformOp:translate = (-0.050965, -0.00414100012, 0.0171499973)
+                            quatd xformOp:orient = (0, 0, -0.537299608347, 0.843391445813)
+                            double3 xformOp:scale = (1, 1, 1)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "slot_tcp"
+                        {
+                            double3 xformOp:translate = (-0.049965, -0.00562100012, 0.0137999973)
+                            quatd xformOp:orient = (0.146453387625, 0.0933010978506, 0.52913681999, -0.830578434661)
+                            double3 xformOp:scale = (1, 1, 1)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                         }
                     }
                 }
@@ -432,7 +710,6 @@ def "RG75"
                             }
                         }
 
-                        # was left_up: same collision orient; cube X flipped
                         over "collision" (
                             active = false
                         )
@@ -458,7 +735,7 @@ def "RG75"
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_cheek_0" (
+                            def Cube "Cube_cheek" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -467,13 +744,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.00825, 0.0082927105, 0.03275)
+                                double3 xformOp:translate = (0.00825, 0.0114841038, 0.0316080347)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0355, 0.00695, 0.050203695)
+                                double3 xformOp:scale = (0.0355, 0.0141, 0.047)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_cheek_1" (
+                            def Cube "Cube_plate_back_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -482,13 +759,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.00825, 0.015961187, 0.03275)
+                                double3 xformOp:translate = (0.038, 0.0158180386, 0.0135134045)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0355, 0.00695, 0.050203695)
+                                double3 xformOp:scale = (0.056, 0.00905, 0.0761354086)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_0" (
+                            def Cube "Cube_plate_back_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -497,13 +774,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0245, 0.016268738, 0.013285)
+                                double3 xformOp:translate = (0.038, 0.0249118664, 0.0116010569)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.029, 0.01006, 0.079917663)
+                                double3 xformOp:scale = (0.056, 0.00905, 0.0719153243)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_1" (
+                            def Cube "Cube_tip_lower" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -512,13 +789,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0245, 0.02736872, 0.013285)
+                                double3 xformOp:translate = (0.06375, 0.0201177114, -0.0117533054)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.029, 0.01006, 0.079917663)
+                                double3 xformOp:scale = (0.0045, 0.002, 0.0237)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_0" (
+                            def Cube "Cube_tip_upper" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -527,13 +804,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0525, 0.015656363, 0.013285)
+                                double3 xformOp:translate = (0.06375, 0.0413120172, 0.0336980301)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.00895, 0.079917663)
+                                double3 xformOp:scale = (0.0045, 0.002, 0.018)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_1" (
+                            def Cube "Cube_rail_lower_wall" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -542,9 +819,54 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (0.0525, 0.025531595, 0.013285)
+                                double3 xformOp:translate = (0.0237898993, 0.0293689502, 0.00808604024)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, 0.1695320225, -0.0375843445353)
+                                double3 xformOp:scale = (0.0265, 0.002, 0.01)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.0245, 0.0221885409, -0.00731239726)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.00895, 0.079917663)
+                                double3 xformOp:scale = (0.029, 0.002, 0.0335)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.0285472322, 0.0432950865, 0.0379507359)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, 0.1695320225, -0.0375843445353)
+                                double3 xformOp:scale = (0.019, 0.002, 0.0032)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (0.032, 0.0440590359, 0.0395890307)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.014, 0.002, 0.005)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
                         }
@@ -595,7 +917,7 @@ def "RG75"
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_cheek_0" (
+                            def Cube "Cube_cheek" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -604,13 +926,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.00825, 0.0082927105, 0.03275)
+                                double3 xformOp:translate = (-0.00825, 0.0114841038, 0.0316080347)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0355, 0.00695, 0.050203695)
+                                double3 xformOp:scale = (0.0355, 0.0141, 0.047)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_cheek_1" (
+                            def Cube "Cube_plate_back_0" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -619,13 +941,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.00825, 0.015961187, 0.03275)
+                                double3 xformOp:translate = (-0.038, 0.0158180386, 0.0135134045)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.0355, 0.00695, 0.050203695)
+                                double3 xformOp:scale = (0.056, 0.00905, 0.0761354086)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_0" (
+                            def Cube "Cube_plate_back_1" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -634,13 +956,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0245, 0.016268738, 0.013285)
+                                double3 xformOp:translate = (-0.038, 0.0249118664, 0.0116010569)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.029, 0.01006, 0.079917663)
+                                double3 xformOp:scale = (0.056, 0.00905, 0.0719153243)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_arm_plate_1" (
+                            def Cube "Cube_tip_lower" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -649,13 +971,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0245, 0.02736872, 0.013285)
+                                double3 xformOp:translate = (-0.06375, 0.0201177114, -0.0117533054)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.029, 0.01006, 0.079917663)
+                                double3 xformOp:scale = (0.0045, 0.002, 0.0237)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_0" (
+                            def Cube "Cube_tip_upper" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -664,13 +986,13 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0525, 0.015656363, 0.013285)
+                                double3 xformOp:translate = (-0.06375, 0.0413120172, 0.0336980301)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.00895, 0.079917663)
+                                double3 xformOp:scale = (0.0045, 0.002, 0.018)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Cube "Cube_grip_plate_1" (
+                            def Cube "Cube_rail_lower_wall" (
                                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
                             )
                             {
@@ -679,9 +1001,54 @@ def "RG75"
                                 bool physics:collisionEnabled = 1
                                 rel physics:simulationOwner
                                 double size = 1
-                                double3 xformOp:translate = (-0.0525, 0.025531595, 0.013285)
+                                double3 xformOp:translate = (-0.0237898993, 0.0293689502, 0.00808604024)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, -0.1695320225, 0.0375843445353)
+                                double3 xformOp:scale = (0.0265, 0.002, 0.01)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_lower_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.0245, 0.0221885409, -0.00731239726)
                                 quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
-                                double3 xformOp:scale = (0.027, 0.00895, 0.079917663)
+                                double3 xformOp:scale = (0.029, 0.002, 0.0335)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_wall" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.0285472322, 0.0432950865, 0.0379507359)
+                                quatd xformOp:orient = (0.961463877047, -0.213151409865, -0.1695320225, 0.0375843445353)
+                                double3 xformOp:scale = (0.019, 0.002, 0.0032)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Cube "Cube_rail_upper_fill" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                            )
+                            {
+                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                prepend rel material:binding:physics = </RG75/Looks/PadMaterials>
+                                bool physics:collisionEnabled = 1
+                                rel physics:simulationOwner
+                                double size = 1
+                                double3 xformOp:translate = (-0.032, 0.0440590359, 0.0395890307)
+                                quatd xformOp:orient = (0.97629600712, -0.216439613938, 0, 0)
+                                double3 xformOp:scale = (0.014, 0.002, 0.005)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
                         }
