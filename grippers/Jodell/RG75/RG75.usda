@@ -37,6 +37,9 @@ Generated from Composed Stage of root layer /home/fiveages/Documents/FaSim-Isaac
 )
 
 def Xform "RG75" (
+    # The class metadata must not hide the composed gripper.
+    hide_in_stage_window = false
+    prepend inherits = </_RG75HookClosure>
     prepend references = @./payloads/base.usda@
     variants = {
         string Pad = "none"
@@ -46,7 +49,7 @@ def Xform "RG75" (
         string flange = "none"
         string side = "default"
     }
-    prepend variantSets = ["Physics", "flange", "side", "Pad", "Sensors"]
+    prepend variantSets = ["Physics", "flange", "side", "support", "Pad", "Sensors"]
     append variantSets = "Robot"
 )
 {
@@ -94,101 +97,24 @@ def Xform "RG75" (
 
         }
     }
+    variantSet "support" = {
+        "all" (prepend references = [</_RG75Pads_None>, </_RG75Pads_normal>, </_RG75Pads_extended>]) {}
+        "None" (prepend references = [</_RG75Support_None>, </_RG75Pads_None>]) {}
+        "normal" (prepend references = </_RG75Pads_normal>
+            prepend variantSets = "Pad") {
+            variantSet "Pad" = {
+                "none" (prepend payload = @./payloads/Support/normal.usda@) {}
+            }
+        }
+        "extended" (prepend references = </_RG75Pads_extended>
+            prepend variantSets = "Pad") {
+            variantSet "Pad" = {
+                "none" (prepend payload = @./payloads/Support/extended.usda@) {}
+            }
+        }
+    }
     variantSet "Pad" = {
-        "detector_type1" (
-            delete payload = @./payloads/Pad/type1/type1.usda@
-            prepend payload = @./payloads/Pad/detector_type1/payload.usda@
-        ) {
-
-        }
-        "flat_type1" (
-            prepend payload = @./payloads/Pad/flat_type1/flat_type1.usda@
-        ) {
-
-        }
-        "flat_type2" (
-            prepend payload = @./payloads/Pad/flat_type2/flat_type2.usda@
-        ) {
-
-        }
-        "heavy_carry" (
-            prepend payload = @./payloads/Pad/heavy_carry/heavy.usda@
-        ) {
-
-        }
-        "heavy_type2" (
-            prepend payload = @./payloads/Pad/heavy_type2/heavy_type2.usda@
-        ) {
-
-        }
-        "heavy_type3" (
-            prepend payload = @./payloads/Pad/heavy_type3/heavy_type3.usda@
-        ) {
-
-        }
-        "heavy_type4" (
-            prepend payload = @./payloads/Pad/heavy_type4/heavy_type4.usda@
-        ) {
-
-        }
-        "heavy_type5" (
-            prepend payload = @./payloads/Pad/heavy_type5/heavy_type5.usda@
-        ) {
-
-        }
-        "heavy_type6" (
-            prepend payload = @./payloads/Pad/heavy_type6/heavy_type6.usda@
-        ) {
-
-        }
-        "heavy_type7" (
-            prepend payload = @./payloads/Pad/heavy_type7/heavy_type7.usda@
-        ) {
-
-        }
-        "heavy_type8" (
-            prepend payload = @./payloads/Pad/heavy_type8/heavy_type8.usda@
-        ) {
-
-        }
-        "load_type1" (
-            prepend payload = @./payloads/Pad/load_type1/load_type1.usda@
-        ) {
-
-        }
-        "load_type2" (
-            prepend payload = @./payloads/Pad/load_type2/load_type2.usda@
-        ) {
-
-        }
-        "load_type3" (
-            prepend payload = @./payloads/Pad/load_type3/load_type3.usda@
-        ) {
-
-        }
-        "load_type4" (
-            prepend payload = @./payloads/Pad/load_type4/load_type4.usda@
-        ) {
-
-        }
-        "load_type5" (
-            prepend payload = @./payloads/Pad/load_type5/load_type5.usda@
-        ) {
-
-        }
-        "none" {
-
-        }
-        "type1" (
-            prepend payload = @./payloads/Pad/type1/type1.usda@
-        ) {
-
-        }
-        "type2" (
-            prepend payload = @./payloads/Pad/type2/type2.usda@
-        ) {
-
-        }
+        "none" {}
     }
     variantSet "side" = {
         "default" {
@@ -410,3 +336,120 @@ over "OmniverseKit_Top" (
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 }
 
+# Only expose the hook's stronger joint opinions where the hook is available.
+class "_RG75HookClosure" (
+    hide_in_stage_window = true
+    prepend variantSets = "support"
+    variants = { string support = "all" }
+)
+{
+    variantSet "support" = {
+        "all" (prepend references = </_RG75HookLimits>) {}
+        "extended" (prepend references = </_RG75HookLimits>) {}
+    }
+}
+class "_RG75HookLimits" (
+    hide_in_stage_window = true
+    prepend variantSets = "Pad"
+)
+{
+    variantSet "Pad" = {
+        "hook_type" (prepend references = @./payloads/Pad/hook_type/closure.usda@) {}
+    }
+}
+
+# Register each pad once. The Property command reads the group from the class name.
+class "_RG75Support_None" (
+    hide_in_stage_window = true
+    prepend variantSets = "Pad"
+)
+{
+    variantSet "Pad" = {
+        "none" (prepend payload = @./payloads/Support/None.usda@) {}
+    }
+}
+class "_RG75Pads_None" (
+    hide_in_stage_window = true
+    prepend variantSets = "Pad"
+)
+{
+    variantSet "Pad" = {
+        "heavy_carry" (
+            prepend payload = @./payloads/Pad/heavy_carry/heavy.usda@
+        ) {}
+        "load_type1" (
+            prepend payload = @./payloads/Pad/load_type1/load_type1.usda@
+        ) {}
+        "type1" (
+            prepend payload = @./payloads/Pad/type1/type1.usda@
+        ) {}
+    }
+}
+class "_RG75Pads_normal" (
+    hide_in_stage_window = true
+    prepend variantSets = "Pad"
+)
+{
+    variantSet "Pad" = {
+        "detector_type1" (
+            delete payload = @./payloads/Pad/type1/type1.usda@
+            prepend payload = @./payloads/Pad/detector_type1/payload.usda@
+        ) {}
+        "flat_type1" (
+            prepend payload = @./payloads/Pad/flat_type1/flat_type1.usda@
+        ) {}
+        "flat_type2" (
+            prepend payload = @./payloads/Pad/flat_type2/flat_type2.usda@
+        ) {}
+        "heavy_type2" (
+            prepend payload = @./payloads/Pad/heavy_type2/heavy_type2.usda@
+        ) {}
+        "heavy_type3" (
+            prepend payload = @./payloads/Pad/heavy_type3/heavy_type3.usda@
+        ) {}
+        "heavy_type4" (
+            prepend payload = @./payloads/Pad/heavy_type4/heavy_type4.usda@
+        ) {}
+        "heavy_type5" (
+            prepend payload = @./payloads/Pad/heavy_type5/heavy_type5.usda@
+        ) {}
+        "heavy_type6" (
+            prepend payload = @./payloads/Pad/heavy_type6/heavy_type6.usda@
+        ) {}
+        "heavy_type7" (
+            prepend payload = @./payloads/Pad/heavy_type7/heavy_type7.usda@
+        ) {}
+        "heavy_type8" (
+            prepend payload = @./payloads/Pad/heavy_type8/heavy_type8.usda@
+        ) {}
+        "load_type2" (
+            prepend payload = @./payloads/Pad/load_type2/load_type2.usda@
+        ) {}
+        "load_type3" (
+            prepend payload = @./payloads/Pad/load_type3/load_type3.usda@
+        ) {}
+        "load_type4" (
+            prepend payload = @./payloads/Pad/load_type4/load_type4.usda@
+        ) {}
+        "load_type5" (
+            prepend payload = @./payloads/Pad/load_type5/load_type5.usda@
+        ) {}
+        "type2" (
+            prepend payload = @./payloads/Pad/type2/type2.usda@
+        ) {}
+    }
+}
+class "_RG75Pads_extended" (
+    hide_in_stage_window = true
+    prepend variantSets = "Pad"
+)
+{
+    variantSet "Pad" = {
+        "heavy_type9" (
+            prepend payload = @./payloads/Pad/heavy_type9/heavy_type9.usda@
+        ) {}
+        "hook_type" (
+            prepend payload = @./payloads/Pad/hook_type/hook_type.usda@
+        ) {}
+    }
+}

@@ -1,0 +1,187 @@
+#usda 1.0
+(
+    defaultPrim = "RG75"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "RG75"
+{
+    over "Looks"
+    {
+        def Material "PadMaterials" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+    }
+
+    over "left_finger"
+    {
+        over "visuals"
+        {
+            over "finger_support" (
+                instanceable = false
+            )
+            {
+                token visibility = "inherited"
+                over "mesh_2"
+                {
+                    token visibility = "invisible"
+                    bool physics:collisionEnabled = 0
+                }
+                def "elongated" (
+                    prepend payload = @./finger_support.usdc@
+                )
+                {
+                    double3 xformOp:translate = (-0.000086962, 0.000151458, 0.002500182)
+                    double3 xformOp:rotateXYZ = (0, 0, -90)
+                    double3 xformOp:scale = (1, 1, 1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    over "visual"
+                    {
+                        over "Mesh_support" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                            delete apiSchemas = [
+                                "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI",
+                                "PhysxConvexDecompositionCollisionAPI", "PhysxConvexHullCollisionAPI"
+                            ]
+                        )
+                        {
+                            rel material:binding = </RG75/left_finger/visuals/finger_support/VisualMaterials/black>
+                            bool physics:collisionEnabled = 0
+                        }
+                    }
+                    over "collision" (
+                        active = false
+                    )
+                    {
+                    }
+                    def Xform "collision_boxes" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        token visibility = "invisible"
+                        rel material:binding:physics = </RG75/Looks/PadMaterials>
+                        def Mesh "Post" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                        )
+                        {
+                            float3[] extent = [(-0.003098, -0.0241, -0.00798), (0.0054, -0.0045, 0.0619)]
+                            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                            int[] faceVertexIndices = [3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                            uniform token physics:approximation = "convexHull"
+                            bool physics:collisionEnabled = 1
+                            float physxCollision:contactOffset = 0.0005
+                            float physxCollision:restOffset = 0
+                            point3f[] points = [(-0.003098, -0.0241, -0.00798), (0.0054, -0.0241, -0.00798), (0.0054, -0.0045, -0.00798), (-0.003098, -0.0045, -0.00798), (-0.003098, -0.0241, 0.0619), (0.0054, -0.0241, 0.0619), (0.0054, -0.0045, 0.0619), (-0.003098, -0.0045, 0.0619)]
+                            uniform token purpose = "guide"
+                            uniform token subdivisionScheme = "none"
+                        }
+
+                        def Mesh "Foot" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                        )
+                        {
+                            float3[] extent = [(-0.003098, -0.0044, -0.00798), (0.0223, 0.00449, 0.0039)]
+                            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                            int[] faceVertexIndices = [3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                            uniform token physics:approximation = "convexHull"
+                            bool physics:collisionEnabled = 1
+                            float physxCollision:contactOffset = 0.0005
+                            float physxCollision:restOffset = 0
+                            point3f[] points = [(-0.003098, -0.0044, -0.00798), (0.0223, -0.0044, -0.00798), (0.0223, 0.00449, -0.00798), (-0.003098, 0.00449, -0.00798), (-0.003098, -0.0044, 0.0039), (0.0223, -0.0044, 0.0039), (0.0223, 0.00449, 0.0039), (-0.003098, 0.00449, 0.0039)]
+                            uniform token purpose = "guide"
+                            uniform token subdivisionScheme = "none"
+                        }
+                    }
+                }
+            }
+        }
+    }
+    over "right_finger"
+    {
+        over "visuals"
+        {
+            over "finger_support" (
+                instanceable = false
+            )
+            {
+                token visibility = "inherited"
+                over "mesh_2"
+                {
+                    token visibility = "invisible"
+                    bool physics:collisionEnabled = 0
+                }
+                def "elongated" (
+                    prepend payload = @./finger_support.usdc@
+                )
+                {
+                    double3 xformOp:translate = (-0.000086962, 0.000151458, 0.002500182)
+                    double3 xformOp:rotateXYZ = (0, 0, -90)
+                    double3 xformOp:scale = (1, 1, 1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    over "visual"
+                    {
+                        over "Mesh_support" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                            delete apiSchemas = [
+                                "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI",
+                                "PhysxConvexDecompositionCollisionAPI", "PhysxConvexHullCollisionAPI"
+                            ]
+                        )
+                        {
+                            rel material:binding = </RG75/right_finger/visuals/finger_support/VisualMaterials/black>
+                            bool physics:collisionEnabled = 0
+                        }
+                    }
+                    over "collision" (
+                        active = false
+                    )
+                    {
+                    }
+                    def Xform "collision_boxes" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        token visibility = "invisible"
+                        rel material:binding:physics = </RG75/Looks/PadMaterials>
+                        def Mesh "Post" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                        )
+                        {
+                            float3[] extent = [(-0.003098, -0.0241, -0.00798), (0.0054, -0.0045, 0.0619)]
+                            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                            int[] faceVertexIndices = [3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                            uniform token physics:approximation = "convexHull"
+                            bool physics:collisionEnabled = 1
+                            float physxCollision:contactOffset = 0.0005
+                            float physxCollision:restOffset = 0
+                            point3f[] points = [(-0.003098, -0.0241, -0.00798), (0.0054, -0.0241, -0.00798), (0.0054, -0.0045, -0.00798), (-0.003098, -0.0045, -0.00798), (-0.003098, -0.0241, 0.0619), (0.0054, -0.0241, 0.0619), (0.0054, -0.0045, 0.0619), (-0.003098, -0.0045, 0.0619)]
+                            uniform token purpose = "guide"
+                            uniform token subdivisionScheme = "none"
+                        }
+
+                        def Mesh "Foot" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+                        )
+                        {
+                            float3[] extent = [(-0.003098, -0.0044, -0.00798), (0.0223, 0.00449, 0.0039)]
+                            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                            int[] faceVertexIndices = [3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                            uniform token physics:approximation = "convexHull"
+                            bool physics:collisionEnabled = 1
+                            float physxCollision:contactOffset = 0.0005
+                            float physxCollision:restOffset = 0
+                            point3f[] points = [(-0.003098, -0.0044, -0.00798), (0.0223, -0.0044, -0.00798), (0.0223, 0.00449, -0.00798), (-0.003098, 0.00449, -0.00798), (-0.003098, -0.0044, 0.0039), (0.0223, -0.0044, 0.0039), (0.0223, 0.00449, 0.0039), (-0.003098, 0.00449, 0.0039)]
+                            uniform token purpose = "guide"
+                            uniform token subdivisionScheme = "none"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

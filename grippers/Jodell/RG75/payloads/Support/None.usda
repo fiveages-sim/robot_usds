@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "RG75"
+    doc = "support=None — hide the stock bracket and disable its collision while retaining the RG75 fingers."
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "RG75"
+{
+    over "left_finger"
+    {
+        over "visuals"
+        {
+            over "finger_support"
+            {
+                token visibility = "invisible"
+                over "mesh_2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    bool physics:collisionEnabled = 0
+                }
+            }
+        }
+    }
+    over "right_finger"
+    {
+        over "visuals"
+        {
+            over "finger_support"
+            {
+                token visibility = "invisible"
+                over "mesh_2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    bool physics:collisionEnabled = 0
+                }
+            }
+        }
+    }
+}
